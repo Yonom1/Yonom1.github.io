@@ -8,8 +8,7 @@ repository: Yonom1/Yonom1.github.io
 locale: zh-CN
 timezone: Asia/Shanghai
 
-remote_theme: mmistakes/minimal-mistakes@4.28.1
-minimal_mistakes_skin: air
+theme: null
 
 author:
   name: 刘晓睿

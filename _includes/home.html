@@ -1,38 +1,22 @@
-{% assign language = page.lang | default: 'zh' %}
+{% assign lang = page.lang %}
 {% assign profile = site.data.profile %}
-{% assign labels = profile.labels[language] %}
-{% assign project_index = '/project.html' %}
-{% if language == 'en' %}{% assign project_index = '/en/project.html' %}{% endif %}
-
-<div class="home-introduction">
-  {{ profile.intro[language] | markdownify }}
-  <div class="admission-note">{{ profile.admission[language] | markdownify }}</div>
-  <ul class="interest-list" aria-label="{{ labels.interests }}">
-    {% for interest in profile.interests %}<li>{{ interest | escape }}</li>{% endfor %}
-  </ul>
+{% assign labels = profile.labels[lang] %}
+{% assign english = false %}{% if lang == 'en' %}{% assign english = true %}{% endif %}
+<h1>{% if english %}Xiaorui Liu<small lang="zh-CN">刘晓睿</small>{% else %}刘晓睿<small lang="en">Xiaorui Liu</small>{% endif %}</h1>
+<div class="bio">
+  {{ profile.intro[lang] | markdownify }}
+  {{ profile.admission[lang] | markdownify }}
+  <p class="interests"><strong>{{ labels.interests }}</strong> {{ profile.interests | join: ' · ' }}</p>
 </div>
-
-<h2 id="updates">{{ labels.news }}</h2>
-<ul class="news-list">
-  {% for item in site.data.news %}
-    <li><time class="news-date" datetime="{{ item.date | replace: '.', '-' }}">{{ item.date }}</time><span>{{ item[language] | escape }}</span></li>
-  {% endfor %}
-</ul>
-
-<h2 id="selected-projects">{{ labels.projects }}</h2>
+<h2 id="selected-projects">{{ labels.projects }}{% unless english %}<em>Selected Projects</em>{% endunless %}<a href="{% if english %}{{ '/en/project.html' | relative_url }}{% else %}{{ '/project.html' | relative_url }}{% endif %}">{{ labels.all_projects }}</a></h2>
 {% include project-list.html selected=true %}
-<p class="all-projects-link"><a href="{{ project_index | relative_url }}">{{ labels.all_projects }}</a></p>
-
-<h2 id="education">{{ labels.education }}</h2>
-<ul class="education-list">
-  {% for item in profile.education %}
-    <li><strong>{{ item.period[language] | escape }}</strong><span>{{ item.text[language] | escape }}</span></li>
-  {% endfor %}
-</ul>
-
-<h2 id="honors">{{ labels.honors }}</h2>
-<ul class="honors-list">
-  {% for item in site.data.honors %}
-    <li><time datetime="{{ item.date | replace: '.', '-' }}">{{ item.date }}</time><span>{{ item[language] | escape }}</span></li>
-  {% endfor %}
-</ul>
+<h2 id="updates">{{ labels.news }}{% unless english %}<em>Updates</em>{% endunless %}</h2>
+<div class="news">
+{% for item in site.data.news %}<time datetime="{{ item.date | replace: '.', '-' }}">{{ item.date }}</time><span>{{ item[lang] | escape }}</span>{% endfor %}
+</div>
+<h2 id="education">{{ labels.education }}{% unless english %}<em>Education</em>{% endunless %}</h2>
+{% for item in profile.education %}<p class="education"><span>{{ item.period[lang] | escape }}</span> {{ item.text[lang] | escape }}</p>{% endfor %}
+<h2 id="honors">{{ labels.honors }}{% unless english %}<em>Honors</em>{% endunless %}</h2>
+<div class="news">
+{% for item in site.data.honors %}<time datetime="{{ item.date | replace: '.', '-' }}">{{ item.date }}</time><span>{{ item[lang] | escape }}</span>{% endfor %}
+</div>

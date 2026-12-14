@@ -1,0 +1,17 @@
+<section id="welcome" aria-labelledby="greeting">
+  <div class="welcome-bar">
+    <div class="logo"><img src="{{ '/assets/mark.svg' | relative_url }}" width="35" height="35" alt=""><span>X. LIU</span></div>
+    <a href="{{ page.translation_url | relative_url }}#welcome">{% if en %}中文{% else %}English{% endif %}</a>
+  </div>
+  <div class="stage">
+    <div class="greeting">
+      <h1 id="greeting">{% if en %}<small>Hello, I’m</small>Xiaorui Liu{% else %}<small>你好，我是</small>刘晓睿{% endif %}<i></i></h1>
+      <a id="enter" href="#main">{% if en %}Enter homepage{% else %}进入主页{% endif %} <span>→</span></a>
+    </div>
+    <div id="origin" aria-hidden="true"></div>
+  </div>
+  <div class="welcome-foot">
+    <a href="https://graphics.stanford.edu/data/3Dscanrep/" target="_blank" rel="noopener">STANFORD BUNNY <span> / 17,800 PTS</span></a>
+    <button class="motion" type="button" aria-label="{% if en %}Pause motion{% else %}暂停动画{% endif %}"></button>
+  </div>
+</section>

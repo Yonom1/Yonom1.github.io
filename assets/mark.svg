@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>LXR</title>
+  <!-- Isometric projection. The shared vertex is on the camera axis. -->
+  <g fill="none" stroke="#172b3e" stroke-width="6.5" stroke-linejoin="miter">
+    <path d="M50 6 V94 L11.8949 72 V28 H88.1051 V50 L50 72"/>
+    <path d="M50 50 L88.1051 28 M50 72 H88.1051"/>
+  </g>
+  <rect x="42" y="42" width="16" height="16" fill="#ea5527"/>
+</svg>

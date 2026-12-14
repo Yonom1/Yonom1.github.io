@@ -1,37 +1,37 @@
 ---
 ---
-{%- assign locale = page.locale | default: layout.locale | default: site.locale %}
-
+{% assign en = false %}{% if page.lang == 'en' %}{% assign en = true %}{% endif %}
+{% assign home = page.author_profile %}
+{% assign base = '/' %}{% if en %}{% assign base = '/en/' %}{% endif %}
 <!doctype html>
-{% include copyright.html %}
-<html lang="{{ locale | replace: '_', '-' | default: 'en' }}" class="no-js" dir="{{ page.direction | default: layout.direction | default: site.direction | default: 'ltr' }}">
-  <head>
-    {% include head.html locale=locale %}
-    {% include head/custom.html %}
-  </head>
-
-  <body class="layout--{{ page.layout | default: layout.layout }}{% if page.author_profile %} has-author-profile{% else %} no-author-profile{% endif %}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">
-    {% include_cached skip-links.html locale=locale %}
-    {% include masthead.html locale=locale %}
-
-    <div class="initial-content">
+<html lang="{% if en %}en{% else %}zh-CN{% endif %}">
+<head>
+  {% include head.html %}
+</head>
+<body id="top">
+  {% if home %}{% include welcome.html %}{% endif %}
+  <div id="site">
+    <a class="skip" href="#main">{% if en %}Skip to content{% else %}跳到正文{% endif %}</a>
+    {% include masthead.html %}
+    {% if home %}
+    <div class="layout">
+      {% include card.html %}
+      <main id="main" tabindex="-1">{{ content }}</main>
+    </div>
+    {% else %}
+    <main id="main" tabindex="-1" class="inner{% if page.url contains '/project/' %} detail{% endif %}">
+      {% if page.url contains '/project/' %}
+        <a class="back" href="{{ base | append: 'project.html' | relative_url }}">← {% if en %}Projects{% else %}项目{% endif %}</a>
+      {% endif %}
+      <h1>{{ page.title | escape }}</h1>
       {{ content }}
-      {% include after-content.html %}
-    </div>
-
-    {% if site.search == true %}
-      <div class="search-content">
-        {% include_cached search/search_form.html locale=locale %}
-      </div>
+    </main>
     {% endif %}
-
-    <div id="footer" class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include_cached footer.html locale=locale %}
-      </footer>
-    </div>
-
-    {% include scripts.html locale=locale %}
-  </body>
+    <footer>
+      <span>© {{ site.time | date: '%Y' }} {% if en %}Xiaorui Liu{% else %}刘晓睿{% endif %}</span>
+      {% for item in site.footer.links %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}
+      <a href="#top">{% if en %}Back to top{% else %}回到顶部{% endif %} ↑</a>
+    </footer>
+  </div>
+</body>
 </html>

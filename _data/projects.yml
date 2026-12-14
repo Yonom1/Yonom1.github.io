@@ -1,4 +1,5 @@
 - slug: 3dgs
+  code: https://github.com/Yonom1/pointrix_3dv_enrolment/tree/my-change-branch
   selected: true
   thumbnail: /img/optimized/3dgs-thumb.webp
   image_width: 640
@@ -9,6 +10,7 @@
     en: Extended the lab's Pointrix / msplat framework with geometric-prior integration, depth and flow supervision, temporal-index fixes, and comparative experiments.
   meta: {zh: 科研训练 · 2025 · NJU-3DV（现 PIL）, en: Research training · 2025 · NJU-3DV (now PIL)}
 - slug: lumina-agent
+  code: https://github.com/YuzeLv/Lumina-Agent
   selected: true
   thumbnail: /img/optimized/lumina-thumb.webp
   image_width: 640
@@ -19,6 +21,7 @@
     en: Champion solution for the Huawei HarmonyOS System Control Agent Competition. I worked on deployment, context compression, and optimization within a 5 GB NPU memory budget.
   meta: {zh: 竞赛项目 · 2025 · 冠军, en: Competition · 2025 · Rank 1}
 - slug: njuis-wiki
+  code: https://github.com/NJUIS-Students/NJUIS-Students.github.io
   selected: true
   thumbnail: /img/optimized/njuis-wiki-thumb.webp
   image_width: 640
