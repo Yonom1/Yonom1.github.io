@@ -1,6 +1,15 @@
 <aside>
 <div class="portrait"><img src="{{ site.author.avatar | relative_url }}" alt="{% if en %}Xiaorui Liu{% else %}刘晓睿{% endif %}" width="160" height="160"></div>
-<div class="contact">{% if en %}<strong>Nanjing University</strong><span>Undergraduate · Suzhou</span>{% else %}<strong>南京大学</strong><span>智能科学与技术学院<b> · </b><span class="status">本科生 · 苏州</span></span>{% endif %}
+<div class="contact">
+  {% if en %}
+    <strong>Xiaorui Liu</strong>
+    <span>Nanjing University</span>
+    <span>Undergraduate · Suzhou</span>
+  {% else %}
+    <strong>刘晓睿</strong>
+    <span>南京大学</span>
+    <span>智能科学与技术学院<b> · </b><span class="status">本科生 · 苏州</span></span>
+  {% endif %}
 <a href="{{ site.author.links[0].url }}"><svg viewBox="0 0 24 24"><path d="M2 4h20v16H2zm2 2 8 6 8-6zm0 2.5V18h16V8.5l-8 6z" fill-rule="evenodd"/></svg>Email</a><a href="{{ site.author.links[1].url }}"><svg viewBox="0 0 24 24"><path d="M12 .8a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.3-3.9-1.3-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .8"/></svg>GitHub</a></div>
 <figure>
   <div id="destination"><canvas id="bunny" aria-label="{% if en %}Stanford Bunny point cloud{% else %}斯坦福兔子点云{% endif %}"></canvas></div>
