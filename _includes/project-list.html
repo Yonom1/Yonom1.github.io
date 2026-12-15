@@ -6,7 +6,16 @@
   {% if include.selected and project.selected != true %}{% continue %}{% endif %}
   {% assign url = project.slug | prepend: prefix | append: '.html' | relative_url %}
   <article>
-    <a class="thumb" href="{{ url }}" tabindex="-1" aria-hidden="true"><img src="{{ project.thumbnail | relative_url }}" alt="" width="{{ project.image_width }}" height="{{ project.image_height }}" {% unless forloop.first %}loading="lazy"{% endunless %} decoding="async"></a>
+    <a class="thumb" href="{{ url }}" tabindex="-1" aria-hidden="true">
+      {% if project.slug == '3dgs' %}
+        <span class="experiment">
+          <span><img src="{{ project.thumbnail | relative_url }}" alt="" width="815" height="555"><b>λ = 0</b></span>
+          <span><img src="{{ project.thumbnail | relative_url }}" alt="" width="815" height="555"><b>λ = 0.1</b></span>
+        </span>
+      {% else %}
+        <img src="{{ project.thumbnail | relative_url }}" alt="" width="{{ project.image_width }}" height="{{ project.image_height }}" {% unless forloop.first %}loading="lazy"{% endunless %} decoding="async">
+      {% endif %}
+    </a>
     <div>
       <{{ heading }}><a href="{{ url }}">{{ project.title[lang] | escape }}</a></{{ heading }}>
       <p>{{ project.summary[lang] | escape }}</p>

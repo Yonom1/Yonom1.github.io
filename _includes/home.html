@@ -6,7 +6,7 @@
 <div class="bio">
   {{ profile.intro[lang] | markdownify }}
   {{ profile.admission[lang] | markdownify }}
-  <p class="interests"><strong>{{ labels.interests }}</strong> {{ profile.interests | join: ' · ' }}</p>
+  <p class="focus">{{ profile.focus[lang] | escape }}</p>
 </div>
 <h2 id="updates">{{ labels.news }}{% unless english %}<em>Updates</em>{% endunless %}</h2>
 <div class="news">

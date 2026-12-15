@@ -1,9 +1,9 @@
 - slug: 3dgs
   code: https://github.com/Yonom1/pointrix_3dv_enrolment/tree/my-change-branch
   selected: true
-  thumbnail: /img/optimized/3dgs-thumb.webp
-  image_width: 640
-  image_height: 436
+  thumbnail: /img/optimized/3dgs.webp
+  image_width: 815
+  image_height: 555
   title: {zh: 几何先验监督的 3D Gaussian Splatting, en: Geometric-Prior Supervision for 3D Gaussian Splatting}
   summary:
     zh: 在组内 Pointrix / msplat 框架上接入几何先验，扩展深度与光流监督，修复相邻帧索引，并完成对照实验。
@@ -12,9 +12,9 @@
 - slug: lumina-agent
   code: https://github.com/YuzeLv/Lumina-Agent
   selected: true
-  thumbnail: /img/optimized/lumina-thumb.webp
+  thumbnail: /img/optimized/lumina-cover.svg
   image_width: 640
-  image_height: 361
+  image_height: 360
   title: {zh: Lumina-Agent, en: Lumina-Agent}
   summary:
     zh: 华为鸿蒙系统操控 Agent 竞赛冠军方案。负责 5GB NPU 显存约束下的系统部署、上下文压缩与显存优化。
@@ -23,9 +23,9 @@
 - slug: njuis-wiki
   code: https://github.com/NJUIS-Students/NJUIS-Students.github.io
   selected: true
-  thumbnail: /img/optimized/njuis-wiki-thumb.webp
+  thumbnail: /img/optimized/wiki-cover.svg
   image_width: 640
-  image_height: 365
+  image_height: 360
   title: {zh: 智科全家桶（NJUIS-Wiki）, en: NJUIS-Wiki}
   summary:
     zh: 南京大学智科学生共同维护的民间知识库。作为原始贡献者之一，参与培养方案与课程攻略的整理和维护。

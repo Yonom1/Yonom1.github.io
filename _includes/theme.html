@@ -1,0 +1,11 @@
+<label class="theme-switch">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+    <g class="day"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    <path class="night" d="M20.8 14.2A9 9 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z"/>
+  </svg>
+  <select aria-label="{% if en %}Color theme{% else %}外观主题{% endif %}">
+    <option value="auto">{% if en %}System{% else %}跟随系统{% endif %}</option>
+    <option value="light">{% if en %}Light{% else %}浅色{% endif %}</option>
+    <option value="dark">{% if en %}Dark{% else %}深色{% endif %}</option>
+  </select>
+</label>

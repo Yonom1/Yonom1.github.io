@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>NJUIS-Wiki</title>
+  <defs>
+    <linearGradient id="cyan" x2="1" y2=".55"><stop stop-color="#55e8ea"/><stop offset="1" stop-color="#6496fa"/></linearGradient>
+    <linearGradient id="violet" x2="1" y2="1"><stop stop-color="#e3afff"/><stop offset="1" stop-color="#8b76fa"/></linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><rect x="10" y="10" width="2.6" height="2.6" fill="#9c9bf8" opacity=".42"/></pattern>
+    <path id="page" d="M0 0h80v10h20v10h20v140h-20v-10H80v-10H0Z"/>
+    <path id="star" d="M-6 -18H6v12h12V6H6v12H-6V6h-12V-6h12Z"/>
+  </defs>
+  <rect width="640" height="360" fill="#17192c"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+  <g fill="url(#cyan)"><use href="#page" x="190" y="63"/><use href="#star" x="105" y="166"/><use href="#star" x="486" y="235"/></g>
+  <g fill="url(#violet)"><use href="#page" transform="translate(450 63) scale(-1 1)"/><use href="#star" x="526" y="88"/></g>
+  <path fill="#17192c" d="M210 96h65v10h-65zM210 121h50v10h-50zM210 146h70v10h-70zM410 96h-40v10h40zM425 121h-65v10h65zM400 146h-45v10h45z"/>
+  <path fill="#8bdaff" d="M156 97h15v122h102v10h25v10h44v-10h25v-10h102V97h15v136H380v10h-20v10h-80v-10h-20v-10H156Z"/>
+  <text x="320" y="319" fill="#f6f7ff" font-size="56" text-anchor="middle" font-weight="bold" font-family="Consolas,monospace" letter-spacing="4">NJUIS-Wiki</text>
+</svg>

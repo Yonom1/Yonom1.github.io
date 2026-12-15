@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>Lumina-Agent · Voice control on a 5 GB NPU</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10204d"/><stop offset="1" stop-color="#1540ac"/></linearGradient>
+    <linearGradient id="wave"><stop stop-color="#52bbff"/><stop offset=".45" stop-color="#76f9ff"/><stop offset="1" stop-color="#bbe0ff"/></linearGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.6" fill="#b5d8ff" opacity=".25"/></pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#grid)"/>
+  <g stroke="#8fbaff" stroke-width="4" fill="none" opacity=".65">
+    <path d="M0 180H48M257 180H369M575 180H640M257 148H285L315 118H369M257 212H285L315 242H369M570 118H600L640 78M570 242H600L640 282"/>
+    <path stroke-width="11" stroke-dasharray="6 18" d="M404 66h145M404 294h145M358 110v145M586 110v145"/>
+  </g>
+  <path stroke="url(#wave)" fill="none" stroke-linecap="round" stroke-width="11" d="M42 166V194 M60 152V208 M78 126V234 M96 160V200 M114 112V248 M132 72V288 M150 99V261 M168 131V229 M186 155V205 M204 121V239 M222 142V218 M240 163V197 M258 172V188"/>
+  <rect x="368" y="76" width="208" height="208" rx="25" fill="#102b69" stroke="#80d7ff" stroke-width="6"/>
+  <g text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="700">
+    <text x="472" y="179" font-size="68">5 GB</text>
+    <text x="476" y="234" font-size="38" letter-spacing="9" fill="#95edff">NPU</text>
+  </g>
+  <circle cx="317" cy="180" r="9" fill="#ffad65"/>
+</svg>

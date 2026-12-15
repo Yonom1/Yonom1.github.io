@@ -9,6 +9,18 @@
   <link rel="alternate" hreflang="x-default" href="{{ zh_url | absolute_url }}">
 {% endif %}
 <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
+<script>
+  (() => {
+    let preference = 'auto';
+    try { preference = localStorage.getItem('lxr.theme') || 'auto'; } catch (_) {}
+    const root = document.documentElement;
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = preference === 'light' || preference === 'dark'
+      ? preference : dark ? 'dark' : 'light';
+    root.classList.add('js');
+  })();
+</script>
+<script defer src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% if home %}
   <script>
@@ -25,6 +37,8 @@
       }
     } catch (_) {}
   </script>
-  <script defer src="{{ '/assets/js/home.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/home.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script defer src="{{ '/assets/js/bunny-data.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/bunny-mesh.js' | relative_url }}"></script>
+  <script defer fetchpriority="low" src="{{ '/assets/js/bunny-fine.js' | relative_url }}"></script>
 {% endif %}

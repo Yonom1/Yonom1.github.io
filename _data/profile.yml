@@ -4,12 +4,14 @@ intro:
 admission:
   zh: 已于 **2026 年 9 月**通过推免与姚老师完成双选，将于 **2027 年**入学攻读硕士学位。
   en: In **September 2026**, I secured a place through recommendation-based admission to pursue a **master's degree under Prof. Yao Yao, starting in 2027**.
-interests: [3D Vision, 3D Reconstruction, Gaussian Splatting, AI Agents]
+focus:
+  zh: 我还在探索适合自己的研究方向。我希望从实际问题出发，把想法做成有人愿意用的工具。
+  en: I’m still exploring research directions. I’d like to start with problems people face and build tools they’ll want to use.
 education:
   - period: {zh: '2023.09 — 至今', en: 'Sep 2023 — Present'}
     text:
       zh: 南京大学，智能科学与技术学院，本科
       en: Undergraduate, School of Intelligence Science and Technology, Nanjing University
 labels:
-  zh: {interests: 研究兴趣, news: 近期动态, projects: 代表项目, all_projects: 查看全部项目 →, education: 教育经历, honors: 荣誉}
-  en: {interests: Research interests, news: Updates, projects: Selected projects, all_projects: View all projects →, education: Education, honors: Honors}
+  zh: {news: 近期动态, projects: 代表项目, all_projects: 查看全部项目 →, education: 教育经历, honors: 荣誉}
+  en: {news: Updates, projects: Selected projects, all_projects: View all projects →, education: Education, honors: Honors}

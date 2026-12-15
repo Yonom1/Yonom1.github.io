@@ -313,7 +313,7 @@ figcaption {
 }
 figcaption a {
   font-size: 11px;
-  color: #435d70;
+  color: var(--sub);
   letter-spacing: 1px;
 }
 .motion {
@@ -325,7 +325,7 @@ figcaption a {
   height: 30px;
   width: 30px;
   margin: -3px;
-  color: #435d70;
+  color: var(--sub);
 }
 .motion:before {
   content: '';
@@ -410,7 +410,7 @@ button:focus-visible {
   left: 12px;
   top: -90px;
   padding: 8px 14px;
-  background: white;
+  background: var(--bg);
 }
 .skip:focus {
   top: 8px;
@@ -422,15 +422,8 @@ button:focus-visible {
 .bio strong {
   font-weight: 500;
 }
-.bio .interests {
-  margin-top: 7px;
-  color: var(--sub);
-  font-size: 15px;
-}
-.interests strong {
-  margin-right: 8px;
-  font-weight: 600;
-  color: var(--ink);
+.bio .focus {
+  margin-top: 0.45em;
 }
 .education span {
   display: inline-block;
@@ -748,7 +741,7 @@ code {
   z-index: 6;
   transform-origin: 0 0;
 }
-@media (min-width: 1001px) and (min-height: 700px) {
+@media (min-width: 1001px) and (min-height: 730px) {
   aside {
     position: sticky;
     top: 26px;
@@ -843,9 +836,6 @@ code {
     font-size: 15px;
     line-height: 1.8;
     margin-top: 12px;
-  }
-  .bio .interests {
-    font-size: 14px;
   }
   main > h2 {
     font-size: 19px;
@@ -1013,4 +1003,397 @@ html.cover {
     width: 32px;
     height: 32px;
   }
+}
+
+/* Theme and navigation */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  background: #10151b;
+}
+[data-theme='dark'] body {
+  --bg: #10151b;
+  --ink: #e2e8ee;
+  --sub: #a4b6c7;
+  --line: #31404e;
+  --link: #84caff;
+  --accent: #ff774d;
+  --soft: #1c2732;
+}
+[data-theme='dark'] aside {
+  background: linear-gradient(160deg, #1b2630, #141f29);
+  border-color: var(--line);
+}
+[data-theme='dark'] aside:before {
+  background-image: radial-gradient(#45607a 0.8px, transparent 1px);
+}
+[data-theme='dark'] #welcome {
+  background: radial-gradient(ellipse at 76% 45%, #1c3041, transparent 60%), #10151b;
+}
+[data-theme='dark'] #welcome:before {
+  opacity: 0.48;
+}
+[data-theme='dark'] :is(.btn--primary, .btn:hover, #enter) {
+  color: #10151b;
+}
+[data-theme='dark'] #enter:hover {
+  background: #bcdcf2;
+}
+[data-theme='dark'] .logo img {
+  filter: brightness(0) invert(0.93);
+}
+.logo {
+  position: relative;
+  --mark-size: 40px;
+}
+[data-theme='dark'] .logo:after {
+  content: '';
+  position: absolute;
+  width: calc(var(--mark-size) * 0.16);
+  aspect-ratio: 1;
+  left: calc(var(--mark-size) * 0.42);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--accent);
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.theme-switch {
+  display: none;
+}
+.js .theme-switch {
+  display: grid;
+  position: relative;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.theme-switch:focus-within,
+.theme-switch:hover {
+  background: var(--soft);
+  color: var(--link);
+}
+.theme-switch:focus-within {
+  outline: 2px solid var(--link);
+}
+.theme-switch select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+.theme-switch svg {
+  width: 19px;
+  height: 19px;
+}
+.theme-switch .night,
+[data-theme='dark'] .theme-switch .day {
+  display: none;
+}
+[data-theme='dark'] .theme-switch .night {
+  display: block;
+}
+nav.tracked {
+  position: relative;
+}
+nav.tracked a[aria-current]:after {
+  display: none;
+}
+nav.tracked:after {
+  content: '';
+  position: absolute;
+  height: 2px;
+  width: var(--length);
+  left: 0;
+  bottom: -9px;
+  transform: translateX(var(--at));
+  background: var(--accent);
+  pointer-events: none;
+}
+nav.tracked a:not([lang]):hover {
+  text-decoration: none;
+}
+#reading {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 10;
+}
+.cover #reading,
+.moving #reading {
+  display: none;
+}
+.thumb {
+  position: relative;
+  display: block;
+  align-self: center;
+}
+.thumb::after {
+  --edge: linear-gradient(var(--accent), var(--accent));
+  content: '';
+  position: absolute;
+  inset: -9px;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    var(--edge) top left/11px 2px,
+    var(--edge) top left/2px 11px,
+    var(--edge) top right/11px 2px,
+    var(--edge) top right/2px 11px,
+    var(--edge) bottom left/11px 2px,
+    var(--edge) bottom left/2px 11px,
+    var(--edge) bottom right/11px 2px,
+    var(--edge) bottom right/2px 11px;
+  background-repeat: no-repeat;
+}
+article:is(:hover, :focus-within) .thumb:after {
+  opacity: 1;
+  inset: -5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  nav.tracked:after {
+    transition:
+      transform 0.24s ease,
+      width 0.24s ease;
+  }
+  .thumb:after {
+    transition:
+      inset 0.18s,
+      opacity 0.18s;
+  }
+}
+.news time,
+.education span,
+.project-tag,
+.meta span,
+.detail .back {
+  font-family: var(--mono), 'Microsoft YaHei', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.contact a:first-of-type {
+  margin-right: 0;
+}
+.copy-email {
+  position: relative;
+  vertical-align: middle;
+  background: none;
+  border: 0;
+  padding: 4px;
+  color: var(--sub);
+  line-height: 0;
+  top: -2px;
+}
+.copy-email:hover {
+  color: var(--link);
+}
+.copy-email svg {
+  width: 15px;
+  height: 15px;
+}
+.contact .copy-email span {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: nowrap;
+  padding: 3px 7px;
+  pointer-events: none;
+}
+.contact .copy-email:is(:hover, :focus-visible, .feedback) span {
+  display: block;
+}
+.modes:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+}
+.modes button {
+  padding: 0 3px;
+  min-height: 32px;
+  font:
+    13px var(--mono),
+    'Microsoft YaHei',
+    sans-serif;
+  position: relative;
+  text-align: center;
+  border: 0;
+  background: none;
+  color: var(--sub);
+}
+.modes button[aria-pressed='true'] {
+  font-weight: 700;
+  color: var(--ink);
+}
+.modes button[aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  left: 25%;
+  right: 25%;
+  height: 2px;
+  background: var(--accent);
+}
+.modes button:hover {
+  color: var(--link);
+  background: var(--soft);
+}
+aside .modes {
+  margin: 0 0 7px;
+}
+:lang(en) aside .modes button {
+  font-size: 12px;
+}
+.welcome-foot .modes {
+  margin-right: auto;
+  width: min(330px, 44vw);
+}
+.welcome-foot .modes button {
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .logo {
+    --mark-size: 32px;
+  }
+  header .logo {
+    --mark-size: 27px;
+  }
+  .tools {
+    gap: 8px;
+  }
+  header .theme-switch {
+    width: 30px;
+  }
+  .welcome-foot .modes {
+    width: min(320px, 88vw);
+  }
+  .welcome-foot:has(.modes:not([hidden])) {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 4px 0 12px;
+  }
+  .welcome-foot .modes:not([hidden]) {
+    flex-basis: 100%;
+    margin: 0;
+  }
+  aside .modes:not([hidden]) {
+    grid-template-columns: repeat(2, 1fr);
+    margin-bottom: 2px;
+  }
+  aside .modes button {
+    font-size: 12px;
+    min-height: 27px;
+  }
+  .contact a:first-of-type {
+    margin-left: 0;
+  }
+  .contact a:last-of-type {
+    margin-inline: 2px;
+  }
+  .copy-email {
+    padding: 5px;
+  }
+  .contact .copy-email svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+@media (max-width: 370px) {
+  header .tools {
+    gap: 5px;
+  }
+  header nav {
+    font-size: 13px;
+    gap: 9px;
+  }
+  header nav a:last-child {
+    padding-left: 8px;
+  }
+  header .theme-switch {
+    width: 26px;
+  }
+  .contact a {
+    gap: 2px;
+  }
+  .copy-email {
+    padding: 3px;
+  }
+}
+@media (max-height: 740px) and (max-width: 760px) and (orientation: portrait) {
+  .stage {
+    gap: 12px;
+    padding: 7px 0;
+  }
+  #origin {
+    width: min(72vw, 39svh);
+  }
+  #enter {
+    margin-top: 14px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .welcome-foot .modes:not([hidden]) {
+    flex-basis: 48%;
+    margin-right: auto;
+  }
+  .welcome-foot .modes button {
+    font-size: 12px;
+  }
+  .welcome-foot #model-count {
+    display: none;
+  }
+}
+
+/* Two panels from the published flower comparison, with the full plot on the detail page. */
+.experiment {
+  display: flex;
+  gap: 1.2%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #152935;
+  color: #fff;
+}
+.experiment > span {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+.thumb .experiment img,
+.inner .thumb .experiment img {
+  position: absolute;
+  width: 430%;
+  max-height: none;
+  max-width: none;
+  height: auto;
+  left: -13%;
+  top: -17.7%;
+}
+.thumb .experiment span + span img {
+  left: -164%;
+}
+.experiment b {
+  position: absolute;
+  inset: auto 0 0;
+  font: 12px/1.35 var(--mono);
+  font-size: clamp(9px, 7cqw, 16px);
+  background: #152935;
+  padding: 1.5cqw 0;
+  text-align: center;
 }

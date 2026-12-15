@@ -231,6 +231,182 @@
     if (!flight) resize();
   }).observe(canvas);
 
+  // Reuse the point-cloud camera, quaternion and depth buffer in all four views.
+  let mesh,
+    fineMesh,
+    mode = 'points',
+    dark = root.dataset.theme === 'dark';
+  const buttons = document.querySelectorAll('[data-mode]');
+  const counter = $('#model-count');
+  function selectMode(value) {
+    mode = value;
+    buttons.forEach((button) => {
+      const selected = button.dataset.mode === mode;
+      button.setAttribute('aria-pressed', String(selected));
+      if (selected) canvas.setAttribute('aria-label', 'Stanford Bunny · ' + button.textContent);
+    });
+    counter.textContent =
+      mode === 'points'
+        ? ' / 17,800 PTS'
+        : mode === 'mesh' || !fineMesh
+          ? ' / 3,851 TRI'
+          : ' / 16,301 TRI';
+    render();
+  }
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => selectMode(button.dataset.mode)),
+  );
+  window.addEventListener('themechange', () => {
+    dark = root.dataset.theme === 'dark';
+    render();
+  });
+
+  // The Stanford res3 data uses the same world coordinates as bun_zipper.
+  // Compute area-weighted smooth normals once, before rotating any vertices.
+  function decodeMesh(encoded) {
+    const bytes = Uint8Array.from(atob(encoded), (ch) => ch.charCodeAt(0));
+    const packed = new DataView(bytes.buffer);
+    const n = packed.getUint16(0, true);
+    const xyz = new Float32Array(3 * n);
+    const normals = new Float32Array(3 * n);
+    const faces = new Uint16Array((bytes.length - 2 - 6 * n) / 2);
+    for (let i = 0; i < xyz.length; i++)
+      xyz[i] = (packed.getUint16(2 + 2 * i, true) - 32768) / 30000;
+    for (let i = 0; i < faces.length; i++) faces[i] = 3 * packed.getUint16(2 + 6 * n + 2 * i, true);
+    for (let i = 0; i < faces.length; i += 3) {
+      const a = faces[i],
+        b = faces[i + 1],
+        c = faces[i + 2];
+      const x = xyz[b] - xyz[a],
+        y = xyz[b + 1] - xyz[a + 1],
+        z = xyz[b + 2] - xyz[a + 2];
+      const u = xyz[c] - xyz[a],
+        v = xyz[c + 1] - xyz[a + 1],
+        w = xyz[c + 2] - xyz[a + 2];
+      for (const j of [a, b, c]) {
+        normals[j] += y * w - z * v;
+        normals[j + 1] += z * u - x * w;
+        normals[j + 2] += x * v - y * u;
+      }
+    }
+    for (let i = 0; i < normals.length; i += 3) {
+      const length = Math.hypot(normals[i], normals[i + 1], normals[i + 2]) || 1;
+      for (let k = 0; k < 3; k++) normals[i + k] /= length;
+    }
+    return {
+      xyz,
+      normals,
+      faces,
+      projected: new Float32Array(3 * n),
+      rotated: new Float32Array(3 * n),
+    };
+  }
+  window.loadBunnyFine = (encoded) => {
+    fineMesh = decodeMesh(encoded);
+    if (mode === 'depth' || mode === 'normal') selectMode(mode);
+    delete window.loadBunnyFine;
+  };
+  window.loadBunnyMesh = (encoded) => {
+    mesh = decodeMesh(encoded);
+    if (points) document.querySelectorAll('.modes').forEach((group) => (group.hidden = false));
+    delete window.loadBunnyMesh;
+  };
+
+  // Far surfaces are indigo, near surfaces are yellow.
+  const depthRamp = [
+    [49, 32, 103],
+    [48, 87, 169],
+    [31, 171, 189],
+    [118, 218, 155],
+    [255, 225, 99],
+  ];
+  function drawTriangles(matrix, scale) {
+    const {
+      xyz,
+      normals,
+      faces,
+      projected: p,
+      rotated: n,
+    } = mode === 'mesh' || !fineMesh ? mesh : fineMesh;
+    const data = pixels.data;
+    for (let i = 0; i < p.length; i += 3) {
+      for (let k = 0; k < 3; k++) {
+        const j = k * 3;
+        p[i + k] = matrix[j] * xyz[i] + matrix[j + 1] * xyz[i + 1] + matrix[j + 2] * xyz[i + 2];
+        n[i + k] =
+          matrix[j] * normals[i] + matrix[j + 1] * normals[i + 1] + matrix[j + 2] * normals[i + 2];
+      }
+      p[i] = width / 2 + scale * p[i];
+      p[i + 1] = height / 2 - scale * p[i + 1];
+    }
+    for (let i = 0; i < faces.length; i += 3) {
+      const a = faces[i],
+        b = faces[i + 1],
+        c = faces[i + 2];
+      const ax = p[a],
+        ay = p[a + 1],
+        bx = p[b],
+        by = p[b + 1],
+        cx = p[c],
+        cy = p[c + 1];
+      const det = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+      if (det >= -0.0001) continue;
+      const x0 = max(0, Math.ceil(min(ax, bx, cx))),
+        x1 = min(width - 1, Math.floor(max(ax, bx, cx)));
+      const y0 = max(0, Math.ceil(min(ay, by, cy))),
+        y1 = min(height - 1, Math.floor(max(ay, by, cy)));
+      // Triangle altitudes turn barycentric weights into distances from edges.
+      const ha = mode !== 'mesh' ? 0 : -det / Math.hypot(bx - cx, by - cy),
+        hb = mode !== 'mesh' ? 0 : -det / Math.hypot(cx - ax, cy - ay),
+        hc = mode !== 'mesh' ? 0 : -det / Math.hypot(ax - bx, ay - by);
+      const light =
+        mode !== 'mesh'
+          ? 0
+          : max(
+              0,
+              (-0.46 * (n[a] + n[b] + n[c]) +
+                0.73 * (n[a + 1] + n[b + 1] + n[c + 1]) +
+                0.49 * (n[a + 2] + n[b + 2] + n[c + 2])) /
+                3,
+            );
+      for (let y = y0; y <= y1; y++)
+        for (let x = x0; x <= x1; x++) {
+          const u = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / det;
+          const v = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / det;
+          const w = 1 - u - v;
+          if (u < 0 || v < 0 || w < 0) continue;
+          const z = u * p[a + 2] + v * p[b + 2] + w * p[c + 2];
+          const pixel = y * width + x;
+          if (z < zBuffer[pixel]) continue;
+          zBuffer[pixel] = z;
+          const k = pixel * 4;
+          if (mode === 'mesh') {
+            const edge = min(1, max(0, 0.8 + scale * 0.0007 - min(ha * u, hb * v, hc * w)));
+            const value = dark ? 35 + light * 74 + edge * 92 : 116 + light * 99 - edge * 80;
+            data[k] = value - 12;
+            data[k + 1] = value + 14;
+            data[k + 2] = value + 31;
+          } else if (mode === 'normal') {
+            const X = u * n[a] + v * n[b] + w * n[c],
+              Y = u * n[a + 1] + v * n[b + 1] + w * n[c + 1],
+              Z = u * n[a + 2] + v * n[b + 2] + w * n[c + 2];
+            const normalize = 127.5 / Math.sqrt(X * X + Y * Y + Z * Z || 1);
+            data[k] = 127.5 + normalize * X;
+            data[k + 1] = 127.5 + normalize * Y;
+            data[k + 2] = 127.5 + normalize * Z;
+          } else {
+            const t = min(3.9999, max(0, (z + 0.4) * 5)),
+              lo = Math.floor(t),
+              fraction = t - lo;
+            for (let ch = 0; ch < 3; ch++)
+              data[k + ch] = depthRamp[lo][ch] * (1 - fraction) + depthRamp[lo + 1][ch] * fraction;
+          }
+          data[k + 3] = 255;
+        }
+    }
+    ctx.putImageData(pixels, 0, 0);
+  }
+
   // Each sample packs xyz (9 bits each), ambient occlusion (5 bits) and its normal.
   function unpack(bytes) {
     points = new Float32Array(bytes.length);
@@ -274,6 +450,10 @@
     const data = pixels.data;
     data.fill(0);
     zBuffer.fill(-2);
+    if (mode !== 'points') {
+      drawTriangles([m00, m01, m02, m10, m11, m12, m20, m21, m22], scale);
+      return;
+    }
     for (let i = 0; i < points.length; i += 7) {
       const nx = points[i + 4],
         ny = points[i + 5],
@@ -294,10 +474,10 @@
           0.48 * facing,
       );
       const shade = max(0, light * 0.83 + z * 0.19 - 0.45 * points[i + 3]);
-      const red = 13 + 120 * shade,
-        green = 42 + 113 * shade,
-        blue = 61 + 115 * shade;
-      const opacity = 252 - 78 * shade;
+      const red = dark ? 99 + 160 * shade : 13 + 120 * shade,
+        green = dark ? 132 + 135 * shade : 42 + 113 * shade,
+        blue = dark ? 156 + 110 * shade : 61 + 115 * shade;
+      const opacity = dark ? 185 + 80 * shade : 252 - 78 * shade;
       const endX = min(width - 1, u + r),
         endY = min(height - 1, v + r);
       for (let py = max(0, Math.ceil(v - r)); py <= endY; py++) {
