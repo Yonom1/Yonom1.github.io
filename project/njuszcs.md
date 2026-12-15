@@ -19,5 +19,3 @@ NJUSZ-Canteen Simulator 是南京大学智能科学与技术学院《程序设�
 团队分工：刘晓睿（策划）、彭晋（美术）、叶晋与陈柏均（开发）。
 
 [观看项目视频](https://www.bilibili.com/video/BV1qgCDYnEk2/){: .btn .btn--primary target="_blank" rel="noopener" }
-
-[← 返回项目列表](/project.html)

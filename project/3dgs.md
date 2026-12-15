@@ -37,6 +37,8 @@ header:
 
 在这些实验中，部分几何渲染结果更接近预训练模型先验；深度监督后的表面更平滑，法线监督也改善了部分区域的可视化结果。**RGB 重建的收益并不一致**，光流先验是否足以保留细节也仍有疑问。
 
+{% include depth-comparison.html %}
+
 <figure class="project-figure">
   <img src="/img/optimized/3dgs.webp" width="815" height="555" alt="flower 场景深度监督前后对比及 RGB L1 训练曲线，右列为预训练模型先验" loading="lazy" decoding="async">
   <figcaption>flower 场景的深度监督示例：无监督、深度权重 0.1、预测先验，以及 RGB L1 曲线。原图中的「gt」是预训练模型的深度预测，并非真实深度标注。</figcaption>
@@ -49,5 +51,3 @@ header:
 - [任务说明](https://closed-brazil-c5e.notion.site/NJU-3DV-1-25679cb32bfa8040a3d2dfafb1820a58)
 - [首次汇报：先验、渲染与稀疏视角实验](https://closed-brazil-c5e.notion.site/NJU-3DV-25779cb32bfa80578aaee968fda3f42e)
 - [第二次汇报：管线调整、flower 实验与验证索引修复](https://closed-brazil-c5e.notion.site/NJU-3DV-2-0-29079cb32bfa800dab84f39f6f5f44f8)
-
-[← 返回项目列表](/project.html)

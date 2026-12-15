@@ -1,0 +1,36 @@
+{% assign projects = site.data.projects %}
+{% assign prefix = base | append: 'project/' %}
+{% for project in projects %}
+  {% assign url = prefix | append: project.slug | append: '.html' %}
+  {% if url == page.url %}
+    {% assign previous_index = forloop.index0 | minus: 1 %}
+    {% assign next_index = forloop.index %}
+    <div class="project-pager" role="navigation" aria-label="{% if en %}More projects{% else %}浏览项目{% endif %}">
+      {% if previous_index >= 0 %}
+        {% assign previous = projects[previous_index] %}
+        <a rel="prev" href="{{ prefix | append: previous.slug | append: '.html' | relative_url }}">
+          <span>← {% if en %}Previous project{% else %}上一个项目{% endif %}</span>
+          {{ previous.title[page.lang] | escape }}
+        </a>
+      {% endif %}
+      {% if next_index < projects.size %}
+        {% assign following = projects[next_index] %}
+        <a rel="next" href="{{ prefix | append: following.slug | append: '.html' | relative_url }}">
+          <span>{% if en %}Next project{% else %}下一个项目{% endif %} →</span>
+          {{ following.title[page.lang] | escape }}
+        </a>
+      {% endif %}
+    </div>
+    {% break %}
+  {% endif %}
+{% endfor %}
+<dialog class="viewer" aria-labelledby="picture-title">
+  <div class="viewer-tools">
+    <span id="picture-title"></span>
+    <button type="button" data-action="out" aria-label="{% if en %}Zoom out{% else %}缩小{% endif %}">−</button>
+    <button type="button" data-action="fit" aria-label="{% if en %}Fit image{% else %}适应窗口{% endif %}">100%</button>
+    <button type="button" data-action="in" aria-label="{% if en %}Zoom in{% else %}放大{% endif %}">+</button>
+    <button type="button" data-action="close" aria-label="{% if en %}Close{% else %}关闭{% endif %}" autofocus>×</button>
+  </div>
+  <div class="viewport"></div>
+</dialog>

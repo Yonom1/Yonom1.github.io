@@ -29,6 +29,14 @@
 
 项目列表的 3DGS 对照图取自详情页的 flower 实验，更新原图后应核对 `.experiment` 的取景位置。Lumina-Agent 和 NJUIS-Wiki 使用独立的 SVG 示意图，详情页继续展示原图。
 
+分享链接时使用的 1200 × 630 预览图是 `img/optimized/share.png`。修改标志时请同时检查页眉和封面的 `_includes/mark.html`、浏览器图标 `assets/mark.svg` 和分享预览。
+
+## 项目详情
+
+项目页按 `_data/projects.yml` 顺序生成前后链接。多个二级标题会生成章节导航。带有 `project-hero` 类的图片和 `project-figure` 内的图片可以点开，用滚轮、双指或加减键缩放，按 0 复位，按 Esc 关闭。
+
+flower 的滑动对比使用 `img/3dgs.png` 前两栏。更换原图时请核对 `assets/css/project.css` 中的尺寸和偏移。完整图及图注保留预测先验和训练曲线。
+
 ## 首页交互
 
 外观默认跟随系统。页眉和封面的外观选择器可以手动切换浅色或深色，偏好保存在当前浏览器。全站导航、进度条和邮箱复制由 `assets/js/site.js` 处理。
@@ -38,6 +46,8 @@
 封面和名片共用一个画布。封面仅在取景框内响应鼠标，进入主页后仅在名片的点云区域响应。移出后，兔子沿框内最后一次有效移动的方向减速自转，重新进入时从新位置开始采样。移动和静止角速度上限分别由 `movingSpeed` 与 `idleSpeed` 控制，单位为度/秒。可手动暂停，系统偏好减少动态时默认静止并跳过过渡。
 
 Stanford Bunny 模型来自 [Stanford University Computer Graphics Laboratory](https://graphics.stanford.edu/data/3Dscanrep/) 的 `bun_zipper.ply`。本页使用其中 17,800 个顶点，存储量化坐标、法线及局部遮蔽值。网格显示使用 `bun_zipper_res3.ply` 的 3,851 个三角形，法线和深度视图使用 `bun_zipper_res2.ply` 的 16,301 个三角形。法线在相机坐标系中转为 RGB，深度颜色由远处的紫色过渡到近处的黄色。请保留署名，商业用途需获得原作者许可。
+
+首页点云和网格的光照随访客当地时间变化。深度和法线配色不受光照影响。404 页在 `assets/js/missing.js` 中单独保存了从首页点云用最远点采样选出的 404 个三维坐标，无需加载首页模型。GitHub Pages 对缺失路径统一返回根目录的 404 文档，英文路径使用其中的英文模板。
 
 ## 本地预览
 

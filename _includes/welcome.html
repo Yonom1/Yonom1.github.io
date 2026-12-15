@@ -1,6 +1,6 @@
 <section id="welcome" aria-labelledby="greeting">
   <div class="welcome-bar">
-    <div class="logo"><img src="{{ '/assets/mark.svg' | relative_url }}" width="35" height="35" alt=""><span>X. LIU</span></div>
+    <div class="logo">{% include mark.html %}<span>X. LIU</span></div>
     <div class="tools"><a href="{{ page.translation_url | relative_url }}#welcome">{% if en %}中文{% else %}English{% endif %}</a>{% include theme.html %}</div>
   </div>
   <div class="stage">

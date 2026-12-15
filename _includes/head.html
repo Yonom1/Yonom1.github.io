@@ -1,6 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% seo %}
+{% if page.image.alt %}<meta property="og:image:alt" content="{{ page.image.alt | escape }}">{% endif %}
 {% if page.translation_url %}
   {% assign zh_url = page.url %}{% assign en_url = page.translation_url %}
   {% if en %}{% assign zh_url = page.translation_url %}{% assign en_url = page.url %}{% endif %}
@@ -22,6 +23,15 @@
 </script>
 <script defer src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% if page.missing %}
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="{{ '/assets/css/missing.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/missing.js' | relative_url }}"></script>
+{% endif %}
+{% if page.url contains '/project/' %}
+  <link rel="stylesheet" href="{{ '/assets/css/project.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ '/assets/js/project.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% endif %}
 {% if home %}
   <script>
     // Only show the cover for direct visits. Deep links always open the article.

@@ -1,0 +1,14 @@
+{% assign compare_en = false %}{% if page.lang == 'en' %}{% assign compare_en = true %}{% endif %}
+<figure class="comparison" id="flower" hidden>
+  <div class="compare-labels">
+    <span>{% if compare_en %}No depth loss{% else %}无深度监督{% endif %}</span>
+    <span>{% if compare_en %}Depth weight{% else %}深度权重{% endif %} 0.1</span>
+  </div>
+  <div class="split-view">
+    <img src="{{ '/img/3dgs.png' | relative_url }}" width="815" height="555" loading="lazy" alt="">
+    <div class="baseline"><img src="{{ '/img/3dgs.png' | relative_url }}" width="815" height="555" loading="lazy" alt=""></div>
+    <span aria-hidden="true"></span>
+    <input type="range" min="0" max="100" value="50" aria-label="{% if compare_en %}Share of the image without depth supervision{% else %}无深度监督画面占比{% endif %}">
+  </div>
+  <figcaption>{% if compare_en %}Drag the divider to compare depth renders of LLFF flower. Look at the leaves on the left and the edges of the petals.{% else %}拖动分隔线，对比 LLFF flower 同一视角的深度渲染。可以留意左侧叶片和花瓣边缘。{% endif %}</figcaption>
+</figure>

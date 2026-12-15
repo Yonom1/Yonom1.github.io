@@ -39,6 +39,11 @@ defaults:
       layout: single
       author_profile: false
       toc: false
+      image:
+        path: /img/optimized/share.png
+        width: 1200
+        height: 630
+        alt: "刘晓睿 · Xiaorui Liu — Stanford Bunny"
   - scope:
       path: "en"
     values:
@@ -71,8 +76,6 @@ social:
   name: Xiaorui Liu
   links:
     - https://github.com/Yonom1
-
-og_image: /img/optimized/avatar.webp
 
 sass:
   sass_dir: _sass

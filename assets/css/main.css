@@ -51,10 +51,6 @@ header,
   font: 700 19px var(--mono);
   letter-spacing: 1px;
 }
-.logo img {
-  width: 35px;
-  height: 35px;
-}
 nav {
   display: flex;
   gap: 36px;
@@ -776,10 +772,6 @@ code {
   header {
     height: 60px;
   }
-  header .logo img {
-    width: 27px;
-    height: 27px;
-  }
   header .logo span {
     display: none;
   }
@@ -992,19 +984,6 @@ code {
 html.cover {
   background: #f9fbfd;
 }
-@media (min-width: 761px) {
-  .logo img {
-    width: 40px;
-    height: 40px;
-  }
-}
-@media (max-width: 760px) {
-  .logo img {
-    width: 32px;
-    height: 32px;
-  }
-}
-
 /* Theme and navigation */
 :root[data-theme='dark'] {
   color-scheme: dark;
@@ -1038,22 +1017,44 @@ html.cover {
 [data-theme='dark'] #enter:hover {
   background: #bcdcf2;
 }
-[data-theme='dark'] .logo img {
-  filter: brightness(0) invert(0.93);
-}
+/* The three faces unfold around the fixed orange vertex. */
 .logo {
-  position: relative;
   --mark-size: 40px;
 }
-[data-theme='dark'] .logo:after {
-  content: '';
-  position: absolute;
-  width: calc(var(--mark-size) * 0.16);
-  aspect-ratio: 1;
-  left: calc(var(--mark-size) * 0.42);
-  top: 50%;
-  transform: translateY(-50%);
-  background: var(--accent);
+.logo:hover {
+  text-decoration: none;
+}
+.mark {
+  width: var(--mark-size);
+  height: var(--mark-size);
+  color: #172b3e;
+  overflow: visible;
+}
+[data-theme='dark'] .mark {
+  color: #ededed;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mark path {
+    transform-origin: 50px 50px;
+  }
+  .logo:is(:hover, :focus-visible) path {
+    animation: unfold 1.05s cubic-bezier(0.35, 0, 0.15, 1);
+  }
+  .mark-l {
+    --open: skewY(-26deg);
+  }
+  .mark-r {
+    --open: skewY(26deg);
+  }
+  .mark-x {
+    --open: matrix(0.52, -0.49, 0.84, 0.92, 0, 0);
+  }
+  @keyframes unfold {
+    38%,
+    55% {
+      transform: var(--open);
+    }
+  }
 }
 .tools {
   display: flex;

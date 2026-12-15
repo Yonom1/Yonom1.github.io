@@ -1,0 +1,231 @@
+.detail td:first-child {
+  overflow-wrap: normal;
+}
+.chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  border-block: 1px solid var(--line);
+  padding: 10px 0;
+  font-size: 14px;
+}
+.project-pager {
+  border-top: 1px solid var(--line);
+  margin-top: 48px;
+  padding-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  line-height: 1.5;
+}
+.project-pager span {
+  display: block;
+  color: var(--sub);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.project-pager [rel='next'] {
+  grid-column: 2;
+  text-align: right;
+}
+.comparison {
+  margin: 30px auto;
+  max-width: 488px;
+  padding: 0;
+}
+.compare-labels {
+  display: flex;
+  justify-content: space-between;
+  font:
+    14px/2 var(--mono),
+    'Microsoft YaHei',
+    sans-serif;
+}
+.split-view {
+  position: relative;
+  aspect-ratio: 230 / 172;
+  overflow: hidden;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+/* Aligned 230 x 172 panels of the original 815 x 555 figure at (4,37) and (291,37). */
+.split-view img {
+  position: absolute;
+  width: calc(81500% / 230);
+  max-width: none;
+  margin: 0;
+  top: calc(-3700% / 172);
+  left: calc(-29100% / 230);
+}
+.baseline {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+.baseline img {
+  left: calc(-400% / 230);
+}
+.split-view span {
+  position: absolute;
+  height: 100%;
+  width: 2px;
+  background: white;
+  left: var(--split);
+  transform: translateX(-50%);
+  box-shadow: 0 0 4px #10273888;
+}
+.split-view span:after {
+  content: '‹  ›';
+  white-space: pre;
+  font: 700 19px/32px Arial;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  text-align: center;
+  width: 32px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  color: #172b3e;
+  background: white;
+  box-shadow: 0 1px 6px #10273866;
+}
+.split-view input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.split-view:focus-within {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+.project-figure {
+  padding: 0;
+}
+.enlarge {
+  display: block;
+  position: relative;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  margin: 20px auto;
+  max-width: 100%;
+  cursor: zoom-in;
+}
+.enlarge img {
+  margin: 0;
+}
+.enlarge:after {
+  content: '⤢';
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  background: #102333da;
+  color: #fff;
+  font: 20px/30px Arial;
+  width: 30px;
+  border-radius: 4px;
+}
+.enlarge:is(:hover, :focus-visible):after {
+  background: #105991;
+}
+html:has(.viewer[open]) {
+  overflow: hidden;
+}
+.viewer {
+  color: #f4f7fa;
+  background: #0e151d;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.viewer[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.viewer-tools {
+  display: flex;
+  align-items: center;
+  padding: 10px 3vw;
+  background: #192531;
+  font-size: 14px;
+}
+#picture-title {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.viewer-tools button {
+  touch-action: manipulation;
+  min-width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  font: 24px Arial;
+}
+.viewer-tools button:disabled {
+  opacity: 0.4;
+}
+.viewer-tools button:enabled:hover {
+  background: #324252;
+}
+.viewer-tools button:focus-visible {
+  outline-color: white;
+  outline-offset: -2px;
+}
+.viewer-tools [data-action='fit'] {
+  font: 14px var(--mono);
+  width: 62px;
+}
+.viewport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: default;
+}
+.viewport.zoomed {
+  cursor: grab;
+}
+.viewport.zoomed:active {
+  cursor: grabbing;
+}
+.viewport img {
+  width: auto;
+  max-height: 100%;
+  margin: 0;
+  flex: none;
+  pointer-events: none;
+}
+@media (max-width: 520px) {
+  .project-pager {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .project-pager [rel='next'] {
+    grid-column: 1;
+  }
+  .chapters {
+    gap: 4px 14px;
+  }
+}
+@media print {
+  .comparison,
+  .enlarge:after,
+  .chapters,
+  .project-pager {
+    display: none;
+  }
+}

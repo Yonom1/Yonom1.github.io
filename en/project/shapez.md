@@ -19,5 +19,3 @@ This was my first substantial GUI project, independently built after learning Qt
 - An independently edited introduction video reached **3,200+ views** and **57 likes**.
 
 [Watch the video](https://www.bilibili.com/video/BV1rL31eSEVM/){: .btn .btn--primary target="_blank" rel="noopener" }
-
-[← Back to projects](/en/project.html)

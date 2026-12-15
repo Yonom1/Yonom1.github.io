@@ -19,5 +19,3 @@ translation_url: /en/project/shapez.html
 - 独立剪辑介绍视频并发布至 B 站，最高播放量 **3200+**、获赞 **57**。
 
 [观看项目视频](https://www.bilibili.com/video/BV1rL31eSEVM/){: .btn .btn--primary target="_blank" rel="noopener" }
-
-[← 返回项目列表](/project.html)

@@ -20,6 +20,23 @@
     last = 0;
   let flight = null;
 
+  // Local time moves only the key light, leaving depth and normal data untouched.
+  let lightX, lightY, lightZ, lightMinute;
+  function daylight() {
+    const now = new Date();
+    const minute = now.getHours() * 60 + now.getMinutes();
+    if (minute === lightMinute) return;
+    lightMinute = minute;
+    const hour = (minute / 720) * PI;
+    lightX = -0.44 - 0.25 * sin(hour);
+    lightY = 0.71 - 0.12 * cos(hour);
+    lightZ = 0.49;
+    const length = Math.hypot(lightX, lightY, lightZ);
+    lightX /= length;
+    lightY /= length;
+    lightZ /= length;
+  }
+
   // Same canvas, orientation and angular velocity at both ends of the transition.
   function place() {
     previous = null;
@@ -364,9 +381,9 @@
           ? 0
           : max(
               0,
-              (-0.46 * (n[a] + n[b] + n[c]) +
-                0.73 * (n[a + 1] + n[b + 1] + n[c + 1]) +
-                0.49 * (n[a + 2] + n[b + 2] + n[c + 2])) /
+              (lightX * (n[a] + n[b] + n[c]) +
+                lightY * (n[a + 1] + n[b + 1] + n[c + 1]) +
+                lightZ * (n[a + 2] + n[b + 2] + n[c + 2])) /
                 3,
             );
       for (let y = y0; y <= y1; y++)
@@ -434,6 +451,7 @@
   }
   function render() {
     if (!pixels) return;
+    if (mode === 'points' || mode === 'mesh') daylight();
     const [w, x, y, z] = q;
     const m00 = 1 - 2 * (y * y + z * z),
       m01 = 2 * (x * y - w * z),
@@ -469,9 +487,9 @@
         v = height * 0.5 - scale * (m10 * X + m11 * Y + m12 * Z);
       const light = max(
         0,
-        -0.46 * (m00 * nx + m01 * ny + m02 * nz) +
-          0.73 * (m10 * nx + m11 * ny + m12 * nz) +
-          0.48 * facing,
+        lightX * (m00 * nx + m01 * ny + m02 * nz) +
+          lightY * (m10 * nx + m11 * ny + m12 * nz) +
+          lightZ * facing,
       );
       const shade = max(0, light * 0.83 + z * 0.19 - 0.45 * points[i + 3]);
       const red = dark ? 99 + 160 * shade : 13 + 120 * shade,

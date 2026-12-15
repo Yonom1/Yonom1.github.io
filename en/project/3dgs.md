@@ -37,6 +37,8 @@ My changes are on `my-change-branch`; the default `main` branch retains the orig
 
 Some geometry renders moved closer to the pretrained priors. Depth supervision produced smoother surfaces, and normal supervision improved parts of the normal maps. **RGB reconstruction gains were inconsistent**, and the flow prior's ability to preserve detail remained an open question.
 
+{% include depth-comparison.html %}
+
 <figure class="project-figure">
   <img src="/img/optimized/3dgs.webp" width="815" height="555" alt="Depth-supervision comparison and RGB L1 curves on flower, with a pretrained depth prior in the right column" loading="lazy" decoding="async">
   <figcaption>flower depth example: no supervision, depth weight 0.1, and the predicted prior, with RGB L1 curves below. The original “gt” label refers to a pretrained model prediction, not measured depth ground truth.</figcaption>
@@ -49,5 +51,3 @@ These were exploratory training experiments. The records do not provide reliable
 - [Project brief](https://closed-brazil-c5e.notion.site/NJU-3DV-1-25679cb32bfa8040a3d2dfafb1820a58)
 - [First report: priors, rendering, and sparse-view experiments](https://closed-brazil-c5e.notion.site/NJU-3DV-25779cb32bfa80578aaee968fda3f42e)
 - [Second report: pipeline updates, flower experiments, and validation-index fixes](https://closed-brazil-c5e.notion.site/NJU-3DV-2-0-29079cb32bfa800dab84f39f6f5f44f8)
-
-[← Back to projects](/en/project.html)

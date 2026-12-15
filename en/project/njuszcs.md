@@ -19,5 +19,3 @@ I worked on early planning, video editing, and part of the visual design. The pr
 Team: Liu Xiaorui (planning), Peng Jin (art), and Ye Jin and Chen Bojun (development).
 
 [Watch the video](https://www.bilibili.com/video/BV1qgCDYnEk2/){: .btn .btn--primary target="_blank" rel="noopener" }
-
-[← Back to projects](/en/project.html)

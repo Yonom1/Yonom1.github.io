@@ -30,5 +30,3 @@ I am **one of the project's original contributors**, with responsibilities in:
 ## Progress
 
 NJUIS-Wiki received its first public introduction in March 2026. Students across different cohorts continue to maintain sections covering the school, study and graduate pathways, research and competitions, internships and careers, campus life, and more.
-
-[← Back to projects](/en/project.html)

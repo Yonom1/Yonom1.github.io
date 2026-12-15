@@ -1,0 +1,18 @@
+<main id="main" class="missing" tabindex="-1">
+  <div>
+    <div class="error-code">404<i></i></div>
+    <h1>{% if en %}Page not found{% else %}找不到这个页面{% endif %}</h1>
+    <p>{% if en %}Not enough points to reconstruct this page.{% else %}看起来这里的采样点有点少。{% endif %}</p>
+    <a class="btn btn--primary" href="{{ base | relative_url }}#main">← {% if en %}Home{% else %}返回主页{% endif %}</a>
+    <a class="btn" href="{{ base | append: 'project.html' | relative_url }}">{% if en %}Browse projects{% else %}浏览项目{% endif %}</a>
+  </div>
+  <figure>
+    <div class="sparse">
+      <canvas width="800" height="800" role="img" aria-label="{% if en %}Stanford Bunny sampled at 404 points{% else %}由 404 个采样点组成的斯坦福兔子{% endif %}"></canvas>
+      <input type="range" min="-180" max="180" value="0" aria-label="{% if en %}Rotate the bunny{% else %}旋转兔子{% endif %}">
+    </div>
+    <figcaption><a href="https://graphics.stanford.edu/data/3Dscanrep/" title="Stanford University Computer Graphics Laboratory"><i></i>STANFORD BUNNY / 404 PTS</a>
+      <span>↔ {% if en %}Drag to rotate{% else %}拖动旋转{% endif %}</span>
+    </figcaption>
+  </figure>
+</main>

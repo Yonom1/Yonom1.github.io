@@ -31,5 +31,3 @@ I worked on system deployment and memory optimization, including context compres
 Final result: **Rank 1**. The project repository reports 100% on its local smoke test and over 90% on complex logic cases. Sample counts are not listed, so these figures describe the team's internal tests.
 
 Team: Lv Yuze (architecture and algorithms), Shi Yixi (data engineering and anti-hallucination), and Liu Xiaorui (deployment and memory optimization).
-
-[← Back to projects](/en/project.html)

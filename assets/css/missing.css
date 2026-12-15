@@ -1,0 +1,115 @@
+.missing {
+  margin: auto;
+  width: min(980px, 88vw);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3vw;
+  min-height: calc(100svh - 165px);
+  padding: 42px 0;
+}
+.error-code {
+  font: bold clamp(96px, 12vw, 148px) / 1 var(--mono);
+  letter-spacing: 0.015em;
+}
+.error-code i {
+  display: inline-block;
+  background: var(--accent);
+  width: 0.12em;
+  height: 0.12em;
+  margin-left: 0.04em;
+}
+.missing h1 {
+  margin-top: 18px;
+  font-size: clamp(22px, 2.6vw, 32px);
+}
+.missing p {
+  color: var(--sub);
+  margin: 10px 0 24px;
+}
+.missing figure {
+  padding: 0;
+}
+.sparse {
+  position: relative;
+  background: radial-gradient(ellipse, var(--soft), transparent 72%);
+  color: var(--ink);
+}
+.sparse:before,
+.sparse:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  --edge: linear-gradient(var(--sub), var(--sub));
+  background:
+    var(--edge) left top / 16px 1px,
+    var(--edge) left top / 1px 16px,
+    var(--edge) right bottom / 16px 1px,
+    var(--edge) right bottom / 1px 16px;
+  background-repeat: no-repeat;
+}
+.sparse:after {
+  transform: rotate(90deg);
+  pointer-events: none;
+}
+.sparse canvas {
+  display: block;
+  width: 100%;
+}
+.sparse input {
+  cursor: ew-resize;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: pan-y;
+}
+.sparse:focus-within {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+}
+.missing figcaption i {
+  display: inline-block;
+}
+.missing figcaption {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--sub);
+  font-size: 11px;
+}
+html:not(.js) .missing {
+  display: block;
+  padding: 12vh 0;
+}
+html:not(.js) .missing figure {
+  display: none;
+}
+@media (max-width: 700px) {
+  .missing {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: center;
+    text-align: center;
+    gap: 22px;
+    padding: 28px 0;
+  }
+  .missing figcaption {
+    justify-content: center;
+  }
+  .missing figure {
+    width: min(68vw, 39svh);
+  }
+  .error-code {
+    font-size: 76px;
+  }
+  .missing h1 {
+    margin-top: 10px;
+  }
+  .missing p {
+    margin: 6px 0 16px;
+  }
+}
