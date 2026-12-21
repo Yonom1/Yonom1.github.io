@@ -7,7 +7,7 @@
     {% if forloop.last %}
       <a href="{{ include.translation | default: page.translation_url | relative_url }}" lang="{% if en %}zh-CN{% else %}en{% endif %}">{{ item.title }}</a>
     {% else %}
-      <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.url contains 'project.html' and page.url contains '/project/' %} aria-current="location"{% endif %}>{{ item.title }}</a>
+      <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif page.paper and item.url contains 'papers.html' %} aria-current="location"{% elsif item.url contains 'project.html' and page.url contains '/project/' %} aria-current="location"{% endif %}>{{ item.title }}</a>
     {% endif %}
   {% endfor %}
   </nav>

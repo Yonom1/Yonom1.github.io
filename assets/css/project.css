@@ -229,3 +229,68 @@ html:has(.viewer[open]) {
     display: none;
   }
 }
+
+/* Figure 5 uses identically aligned 4096-pixel frames. */
+.paper h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  text-wrap: balance;
+}
+.paper .byline {
+  margin: 16px 0 8px;
+}
+.paper .paper-links {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+.sphere-comparison {
+  max-width: 540px;
+}
+.sphere-comparison .split-view {
+  aspect-ratio: 1;
+}
+.sphere-comparison .split-view img {
+  left: 0;
+  top: 0;
+  width: 100%;
+  transform: var(--crop, none);
+}
+.sphere-comparison[data-view='fabric'] {
+  --crop: scale(5) translate(-9%, -22%);
+}
+.sphere-comparison[data-view='light'] {
+  --crop: scale(8) translate(-3.7%, 33.2%);
+}
+.view-options {
+  display: flex;
+  margin: 0 0 10px;
+  gap: 16px;
+  justify-content: center;
+}
+.view-options button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 5px 2px;
+  background: none;
+  color: var(--sub);
+  font-size: 14px;
+}
+.view-options button[aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--accent);
+  font-weight: bold;
+}
+.view-options button:hover {
+  color: var(--link);
+}
+.sphere-comparison figcaption {
+  font-family: inherit;
+  padding-inline: 0;
+}
+@media (max-width: 420px) {
+  .view-options {
+    gap: 8px;
+  }
+  .view-options button {
+    font-size: 13px;
+  }
+}

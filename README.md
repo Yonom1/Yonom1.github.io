@@ -8,6 +8,8 @@
 | --- | --- |
 | 姓名、联系方式与站点信息 | `_config.yml`、`_data/authors.yml` |
 | 首页介绍、入学去向、个人目标、教育 | `_data/profile.yml` |
+| 论文、作者顺序与会议 | `_data/publications.yml`、`_includes/citation.html` |
+| 中英文论文详情 | `papers/*.md`、`en/papers/*.md` |
 | 近况（日期倒序） | `_data/news.yml` |
 | 项目排序、摘要、封面与首页精选 | `_data/projects.yml` |
 | 荣誉 | `_data/honors.yml` |
@@ -30,6 +32,14 @@
 项目列表的 3DGS 对照图取自详情页的 flower 实验，更新原图后应核对 `.experiment` 的取景位置。Lumina-Agent 和 NJUIS-Wiki 使用独立的 SVG 示意图，详情页继续展示原图。
 
 分享链接时使用的 1200 × 630 预览图是 `img/optimized/share.png`。修改标志时请同时检查页眉和封面的 `_includes/mark.html`、浏览器图标 `assets/mark.svg` 和分享预览。
+
+## 论文
+
+在 `_data/publications.yml` 中按署名顺序填写作者。与 `site.social.name` 同名的作者会加粗，`role` 描述本人的署名身份。中英文详情页的 `paper` 字段和文件名与 `slug` 保持一致。近况支持通过 Markdown 链接到相应的论文条目。
+
+在论文数据中填入 `openreview` 记录 ID 后显示 PDF 和 OpenReview 链接，留空时显示即将开放。
+
+SphereBridge 的封面和详情页使用论文图 1 的完整 teaser。渲染对比取自图 5 的 Direct GS 与 MSI 两张 4096 × 4096 透视图。两个局部视图对同一组原图应用相同的裁切，位置由 `assets/css/project.css` 里的 `--crop` 控制。
 
 ## 项目详情
 

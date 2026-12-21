@@ -1,0 +1,16 @@
+<p class="byline" lang="en">
+  {%- for author in include.paper.authors -%}
+    {%- unless forloop.first -%}, {% endunless -%}
+    <span>{% if author == site.social.name %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}</span>
+  {%- endfor -%}
+</p>
+<div class="paper-links">
+  <span><b>{{ include.paper.venue }}</b> · {{ include.paper.role[page.lang] }}</span>
+  {% unless page.paper %}<a href="{{ paper_url | relative_url }}">{% if page.lang == 'en' %}Details{% else %}论文详情{% endif %}</a>{% endunless %}
+  {% if include.paper.openreview %}
+    <a href="https://openreview.net/forum?id={{ include.paper.openreview }}">OpenReview</a>
+    <a href="https://openreview.net/pdf?id={{ include.paper.openreview }}">PDF</a>
+  {% else %}
+    <small>PDF · OpenReview {% if page.lang == 'en' %}(Coming soon){% else %}（即将开放）{% endif %}</small>
+  {% endif %}
+</div>

@@ -1,0 +1,14 @@
+- slug: spherebridge
+  title: "SphereBridge: Single-Panorama 3D Gaussian Reconstruction for High-Resolution Real-Time Multi-Sphere Rendering"
+  venue: ICLR 2027
+  authors: [Mengqi Yuan, Ruijie Yang, Xiaorui Liu, Guo Wang, Yihao Chen, Lu Qi, Tan Su, Xun Cao, Yao Yao]
+  role: {zh: 共同第一作者, en: Co-first author}
+  thumbnail: /img/optimized/spherebridge/teaser.jpg
+  width: 1188
+  height: 501
+  alt:
+    zh: SphereBridge 论文图 1，单张全景图输入、室内场景重建对比和室外 4K 全景渲染对比
+    en: SphereBridge Figure 1 showing panorama inputs, indoor reconstruction results and 4K outdoor panorama rendering comparisons
+  summary:
+    zh: 从一张全景照片重建三维场景，把高斯投影到多层同心球面上，让观察者在小幅移动头部时能实时看到视差。
+    en: SphereBridge reconstructs a scene from a single panorama and projects 3D Gaussians onto concentric spheres to render parallax in real time as the viewer moves their head.

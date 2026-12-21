@@ -1,0 +1,15 @@
+{% assign level = 'h2' %}{% if page.author_profile %}{% assign level = 'h3' %}{% endif %}
+{% for paper in site.data.publications %}
+  {% assign paper_url = paper.slug | prepend: '/papers/' | append: '.html' %}
+  {% if page.lang == 'en' %}{% assign paper_url = paper_url | prepend: '/en' %}{% endif %}
+  <div class="publication" id="{{ paper.slug }}">
+    <a class="thumb" href="{{ paper_url | relative_url }}" aria-hidden="true" tabindex="-1">
+      <img src="{{ paper.thumbnail | relative_url }}" width="{{ paper.width }}" height="{{ paper.height }}" alt="" loading="lazy">
+    </a>
+    <div>
+      <{{ level }} lang="en"><a href="{{ paper_url | relative_url }}">{{ paper.title | escape }}</a></{{ level }}>
+      {% include citation.html paper=paper %}
+      {% unless page.author_profile %}<p class="paper-summary">{{ paper.summary[page.lang] | escape }}</p>{% endunless %}
+    </div>
+  </div>
+{% endfor %}

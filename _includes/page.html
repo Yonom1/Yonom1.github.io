@@ -5,6 +5,16 @@
   {% include card.html %}
   <main id="main" tabindex="-1">{{ content }}</main>
 </div>
+{% elsif page.paper %}
+  {% assign paper = site.data.publications | where: "slug", page.paper | first %}
+  <main id="main" class="inner detail paper" tabindex="-1">
+    <a class="back" href="{{ base | append: 'papers.html' | relative_url }}#{{ paper.slug }}">← {% if en %}Publications{% else %}论文{% endif %}</a>
+    <h1 lang="en">{{ paper.title | escape }}</h1>
+    {% include citation.html paper=paper %}
+    <img class="project-hero" src="{{ paper.thumbnail | relative_url }}" width="{{ paper.width }}" height="{{ paper.height }}" alt="{{ paper.alt[page.lang] | escape }}">
+    {{ content }}
+    {% include image-viewer.html %}
+  </main>
 {% elsif page.missing %}
   {% include missing.html %}
 {% else %}

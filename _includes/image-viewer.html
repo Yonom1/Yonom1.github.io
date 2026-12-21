@@ -1,0 +1,10 @@
+<dialog class="viewer" aria-labelledby="picture-title">
+  <div class="viewer-tools">
+    <span id="picture-title"></span>
+    <button type="button" data-action="out" aria-label="{% if en %}Zoom out{% else %}缩小{% endif %}">−</button>
+    <button type="button" data-action="fit" aria-label="{% if en %}Fit image{% else %}适应窗口{% endif %}">100%</button>
+    <button type="button" data-action="in" aria-label="{% if en %}Zoom in{% else %}放大{% endif %}">+</button>
+    <button type="button" data-action="close" aria-label="{% if en %}Close{% else %}关闭{% endif %}" autofocus>×</button>
+  </div>
+  <div class="viewport"></div>
+</dialog>

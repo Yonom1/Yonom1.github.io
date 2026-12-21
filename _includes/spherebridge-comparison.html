@@ -1,0 +1,16 @@
+{% assign english = false %}{% if page.lang == 'en' %}{% assign english = true %}{% endif %}
+<figure class="comparison sphere-comparison" data-view="scene" hidden>
+  <div class="view-options" role="group" aria-label="{% if english %}Image region{% else %}查看区域{% endif %}">
+    <button type="button" aria-pressed="true" data-view="scene">{% if english %}Full view{% else %}全图{% endif %}</button>
+    <button type="button" aria-pressed="false" data-view="fabric">{% if english %}Fabric pattern{% else %}靠垫纹理{% endif %}</button>
+    <button type="button" aria-pressed="false" data-view="light">{% if english %}Ceiling light{% else %}顶灯边缘{% endif %}</button>
+  </div>
+  <div class="compare-labels"><span>Direct GS</span><span>SphereBridge · MSI</span></div>
+  <div class="split-view">
+    <img src="{{ '/img/optimized/spherebridge/msi.jpg' | relative_url }}" width="4096" height="4096" alt="">
+    <div class="baseline"><img src="{{ '/img/optimized/spherebridge/direct.jpg' | relative_url }}" width="4096" height="4096" alt=""></div>
+    <span aria-hidden="true"></span>
+    <input type="range" min="0" max="100" value="50" aria-label="{% if english %}Direct Gaussian splatting share{% else %}直接高斯渲染画面占比{% endif %}">
+  </div>
+  <figcaption>{% if english %}Drag the divider to compare the same view from the same reconstruction. The MSI preserves more of the fabric pattern and sharper edges around the light. Images from Figure 5.{% else %}拖动分隔线，对比同一重建结果在相同视角下的两种渲染方式。右侧 MSI 保留了更清晰的织物纹理和顶灯轮廓。图像取自论文图 5。{% endif %}</figcaption>
+</figure>

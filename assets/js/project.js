@@ -3,7 +3,7 @@
   const en = document.documentElement.lang.startsWith('en');
   const main = document.querySelector('.detail');
   const chapters = main.querySelectorAll(':scope > h2[id]');
-  if (chapters.length > 1) {
+  if (chapters.length > 1 && !main.classList.contains('paper')) {
     const links = document.createElement('div');
     links.className = 'chapters';
     links.setAttribute('role', 'navigation');
@@ -28,6 +28,13 @@
     slider.addEventListener('input', move);
     move();
     comparison.hidden = false;
+    const views = comparison.querySelectorAll('[data-view]');
+    for (const button of views) {
+      button.addEventListener('click', () => {
+        comparison.dataset.view = button.dataset.view;
+        for (const view of views) view.setAttribute('aria-pressed', String(view === button));
+      });
+    }
   }
 
   const dialog = main.querySelector('.viewer');
