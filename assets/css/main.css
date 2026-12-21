@@ -1664,3 +1664,32 @@ aside .modes {
     font-size: 13px;
   }
 }
+
+.contact .social-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 6px;
+}
+.contact .social-links a {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .contact .social-links {
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .contact .social-links a {
+    font-size: 12px;
+  }
+}
+@media (max-width: 370px) {
+  .social-links svg {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  footer span {
+    flex-basis: 100%;
+  }
+}

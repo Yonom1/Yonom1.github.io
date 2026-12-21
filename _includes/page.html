@@ -30,5 +30,6 @@
 <footer>
   <span>© {{ site.time | date: '%Y' }} {% if en %}Xiaorui Liu{% else %}刘晓睿{% endif %}</span>
   {% for item in site.footer.links %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}
+  {% include social-links.html %}
   <a href="#top">{% if en %}Back to top{% else %}回到顶部{% endif %} ↑</a>
 </footer>
