@@ -1,9 +1,10 @@
 {% assign lang = page.lang | default: 'zh' %}
 {% assign prefix = '/project/' %}{% if lang == 'en' %}{% assign prefix = '/en/project/' %}{% endif %}
 {% assign heading = 'h2' %}{% if include.selected %}{% assign heading = 'h3' %}{% endif %}
+{% assign projects = site.data.projects %}
+{% if include.selected %}{% assign projects = projects | where: 'selected', true | reverse %}{% endif %}
 <div class="project-list">
-{% for project in site.data.projects %}
-  {% if include.selected and project.selected != true %}{% continue %}{% endif %}
+{% for project in projects %}
   {% assign url = project.slug | prepend: prefix | append: '.html' | relative_url %}
   <article>
     <a class="thumb" href="{{ url }}" tabindex="-1" aria-hidden="true">
