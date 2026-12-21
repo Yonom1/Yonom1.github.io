@@ -3,7 +3,7 @@
     <div class="error-code">404<i></i></div>
     <h1>{% if en %}Page not found{% else %}找不到这个页面{% endif %}</h1>
     <p>{% if en %}Not enough points to reconstruct this page.{% else %}看起来这里的采样点有点少。{% endif %}</p>
-    <a class="btn btn--primary" href="{{ base | relative_url }}#main">← {% if en %}Home{% else %}返回主页{% endif %}</a>
+    <a class="btn btn--primary" href="{{ links.first.url | relative_url }}#main">← {% if en %}Home{% else %}返回主页{% endif %}</a>
     <a class="btn" href="{{ base | append: 'project.html' | relative_url }}">{% if en %}Browse projects{% else %}浏览项目{% endif %}</a>
   </div>
   <figure>

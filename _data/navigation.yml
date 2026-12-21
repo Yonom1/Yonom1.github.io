@@ -1,6 +1,6 @@
 main:
   - title: 主页
-    url: /
+    url: /zh/
   - title: 论文
     url: /papers.html
   - title: 项目
@@ -8,11 +8,11 @@ main:
   - title: 友链
     url: /links.html
   - title: English
-    url: /en/
+    url: /
 
 en:
   - title: Home
-    url: /en/
+    url: /
   - title: Papers
     url: /en/papers.html
   - title: Projects
@@ -20,4 +20,4 @@ en:
   - title: Friends
     url: /en/links.html
   - title: 中文
-    url: /
+    url: /zh/
