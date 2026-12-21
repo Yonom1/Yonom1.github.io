@@ -8,7 +8,7 @@ header:
   teaser: /img/optimized/3dgs.webp
 ---
 
-<span class="project-tag">科研训练 · 2025 · NJU-3DV（现 PIL）</span>
+<span class="project-tag">科研训练 · 2025 · NJU-3DV（现 NJU-PIL）</span>
 
 这是我在姚遥老师指导下完成的入组训练项目。我基于实验室已有的 **Pointrix / msplat** 框架，接入预训练模型的几何先验，扩展深度与跨视角光流监督，并分析不同监督设置下的渲染结果。
 

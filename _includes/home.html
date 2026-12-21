@@ -5,7 +5,6 @@
 <h1>{% if english %}Xiaorui Liu<small lang="zh-CN">刘晓睿</small>{% else %}刘晓睿<small lang="en">Xiaorui Liu</small>{% endif %}</h1>
 <div class="bio">
   {{ profile.intro[lang] | markdownify }}
-  {{ profile.admission[lang] | markdownify }}
   <p class="focus">{{ profile.focus[lang] | escape }}</p>
 </div>
 <h2 id="updates">{{ labels.news }}{% unless english %}<em>Updates</em>{% endunless %}</h2>
@@ -14,11 +13,7 @@
 </div>
 <h2 id="education">{{ labels.education }}{% unless english %}<em>Education</em>{% endunless %}</h2>
 {% for item in profile.education %}<p class="education"><span>{{ item.period[lang] | escape }}</span> {{ item.text[lang] | escape }}</p>{% endfor %}
-<h2 id="publications">{% if english %}Publications{% else %}论文<em>Publications</em>{% endif %}</h2>
+<h2 id="publications">{% if english %}Publications{% else %}论文<em>Publications</em>{% endif %}<a href="{% if english %}{{ '/en/papers.html' | relative_url }}{% else %}{{ '/papers.html' | relative_url }}{% endif %}">{% if english %}View all papers →{% else %}查看全部论文 →{% endif %}</a></h2>
 {% include publication-list.html %}
 <h2 id="selected-projects">{{ labels.projects }}{% unless english %}<em>Selected Projects</em>{% endunless %}<a href="{% if english %}{{ '/en/project.html' | relative_url }}{% else %}{{ '/project.html' | relative_url }}{% endif %}">{{ labels.all_projects }}</a></h2>
 {% include project-list.html selected=true %}
-<h2 id="honors">{{ labels.honors }}{% unless english %}<em>Honors</em>{% endunless %}</h2>
-<div class="news">
-{% for item in site.data.honors %}<time datetime="{{ item.date | replace: '.', '-' }}">{{ item.date }}</time><span>{{ item[lang] | escape }}</span>{% endfor %}
-</div>

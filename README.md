@@ -12,7 +12,6 @@
 | 中英文论文详情 | `papers/*.md`、`en/papers/*.md` |
 | 近况（日期倒序） | `_data/news.yml` |
 | 项目排序、摘要、封面与首页精选 | `_data/projects.yml` |
-| 荣誉 | `_data/honors.yml` |
 | 中文与英文项目详情 | `project/*.md`、`en/project/*.md` |
 | 导航 | `_data/navigation.yml` |
 | 首页和项目列表模板 | `_includes/home.html`、`_includes/project-list.html` |

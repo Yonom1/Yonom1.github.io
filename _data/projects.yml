@@ -8,7 +8,7 @@
   summary:
     zh: 在组内 Pointrix / msplat 框架上接入几何先验，扩展深度与光流监督，修复相邻帧索引，并完成对照实验。
     en: Extended the lab's Pointrix / msplat framework with geometric-prior integration, depth and flow supervision, temporal-index fixes, and comparative experiments.
-  meta: {zh: 科研训练 · 2025 · NJU-3DV（现 PIL）, en: Research training · 2025 · NJU-3DV (now PIL)}
+  meta: {zh: 科研训练 · 2025 · NJU-3DV（现 NJU-PIL）, en: Research training · 2025 · NJU-3DV (now NJU-PIL)}
 - slug: lumina-agent
   code: https://github.com/YuzeLv/Lumina-Agent
   selected: true

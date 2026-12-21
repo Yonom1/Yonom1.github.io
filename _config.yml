@@ -1,7 +1,7 @@
 title: 刘晓睿
 title_separator: "·"
 subtitle: Xiaorui Liu
-description: 南京大学本科生，在 Physical Intelligence Lab（PIL）接受科研训练；2027 年入学攻读姚遥老师的硕士。
+description: 南京大学本科生，在 Physical Intelligence Lab（NJU-PIL）接受科研训练；2027 年入学攻读姚遥老师的硕士。
 url: https://yonom1.github.io
 baseurl: ""
 repository: Yonom1/Yonom1.github.io
@@ -13,7 +13,7 @@ theme: null
 author:
   name: 刘晓睿
   avatar: /img/optimized/avatar.webp
-  bio: 南京大学本科生 · PIL 科研训练；2027 年硕士入学，导师：姚遥老师。
+  bio: 南京大学本科生 · NJU-PIL 科研训练；2027 年硕士入学，导师：姚遥老师。
   location: 苏州
   links:
     - label: Email

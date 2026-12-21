@@ -8,7 +8,7 @@ header:
   teaser: /img/optimized/3dgs.webp
 ---
 
-<span class="project-tag">Research training · 2025 · NJU-3DV (now PIL)</span>
+<span class="project-tag">Research training · 2025 · NJU-3DV (now NJU-PIL)</span>
 
 This was an introductory research project under Prof. Yao Yao. Built on the lab's **Pointrix / msplat** framework, it explored pretrained geometric priors, depth and cross-view optical-flow supervision, and their effects on rendering.
 
