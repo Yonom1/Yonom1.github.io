@@ -1140,7 +1140,7 @@ nav.tracked a:not([lang]):hover {
   display: block;
   align-self: center;
 }
-.thumb::after {
+:is(.thumb, .org-mark)::after {
   --edge: linear-gradient(var(--accent), var(--accent));
   content: '';
   position: absolute;
@@ -1158,7 +1158,7 @@ nav.tracked a:not([lang]):hover {
     var(--edge) bottom right/2px 11px;
   background-repeat: no-repeat;
 }
-:is(article, .publication):is(:hover, :focus-within) .thumb:after {
+:is(article, .publication, .experience-list li):is(:hover, :focus-within) :is(.thumb, .org-mark)::after {
   opacity: 1;
   inset: -5px;
 }
@@ -1168,7 +1168,7 @@ nav.tracked a:not([lang]):hover {
       transform 0.24s ease,
       width 0.24s ease;
   }
-  .thumb:after {
+  :is(.thumb, .org-mark)::after {
     transition:
       inset 0.18s,
       opacity 0.18s;
@@ -1561,6 +1561,7 @@ aside .modes {
   gap: 23px;
 }
 .org-mark {
+  position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 1.75;
