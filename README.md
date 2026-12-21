@@ -8,6 +8,7 @@
 | --- | --- |
 | 姓名、联系方式与站点信息 | `_config.yml`、`_data/authors.yml` |
 | 首页介绍、入学去向、个人目标、教育 | `_data/profile.yml` |
+| 科研经历（按文件顺序展示） | `_data/experience.yml`、`_includes/experience.html` |
 | 论文、作者顺序与会议 | `_data/publications.yml`、`_includes/citation.html` |
 | 中英文论文详情 | `papers/*.md`、`en/papers/*.md` |
 | 近况（日期倒序） | `_data/news.yml` |

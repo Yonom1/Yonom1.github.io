@@ -1545,3 +1545,121 @@ aside .modes {
     padding-left: 7px;
   }
 }
+
+/* Research experience */
+.experience-list {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  display: grid;
+  gap: 26px;
+}
+.experience-list li {
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  align-items: center;
+  gap: 23px;
+}
+.org-mark {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.75;
+  background: #fff;
+  border: 1px solid #e1e7eb;
+  border-radius: 10px;
+  box-shadow: 0 3px 9px #132c4210;
+}
+.org-mark img {
+  width: 78%;
+  height: auto;
+}
+.org-mark img[src$='/nju.png'] {
+  width: 84%;
+  filter: brightness(0) saturate(100%) invert(14%) sepia(93%) saturate(3133%) hue-rotate(288deg) brightness(76%);
+}
+.org-mark img[src$='/insta360.svg'] {
+  filter: brightness(0);
+  width: 82%;
+}
+.experience-copy {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.experience-copy h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.experience-copy .experience-role {
+  color: var(--sub);
+  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 14px;
+  margin: 4px 0 7px;
+}
+.experience-copy h3 span,
+.experience-copy p a {
+  white-space: nowrap;
+}
+.experience-period {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.experience-period time {
+  font: inherit;
+}
+.experience-period::before {
+  content: '·';
+  position: absolute;
+  margin-left: -9px;
+}
+.experience-copy em {
+  font-style: normal;
+  color: var(--sub);
+  margin-right: 6px;
+  font-size: 14px;
+}
+@media (max-width: 1000px) {
+  .experience-list li {
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+@media (max-width: 1070px) {
+  .experience-copy .experience-role {
+    display: grid;
+  }
+  .experience-period::before {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .experience-list {
+    margin-top: 16px;
+    gap: 20px;
+  }
+  .experience-list li {
+    display: flow-root;
+  }
+  .org-mark {
+    float: right;
+    margin: 3px 0 6px 12px;
+    border-radius: 7px;
+    width: min(30%, 150px);
+  }
+  .experience-copy p:last-child {
+    clear: right;
+    text-wrap: pretty;
+  }
+  .experience-copy {
+    font-size: 14px;
+  }
+  .experience-copy h3 {
+    font-size: 16px;
+  }
+  .experience-copy .experience-role,
+  .experience-copy em {
+    font-size: 13px;
+  }
+}

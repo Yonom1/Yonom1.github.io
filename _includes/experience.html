@@ -1,0 +1,27 @@
+<h2 id="experience">{% if english %}Experience{% else %}科研经历<em>Experience</em>{% endif %}</h2>
+{% assign month_format = '%Y.%m' %}{% if english %}{% assign month_format = '%b %Y' %}{% endif %}
+<ul class="experience-list" aria-labelledby="experience">
+  {% for item in site.data.experience %}
+    <li>
+      <div class="org-mark">
+        <img src="{{ item.logo | prepend: '/img/optimized/experience/' | relative_url }}" loading="lazy" alt="">
+      </div>
+      <div class="experience-copy">
+        <h3><a href="{{ item.url }}">{{ item.name[lang] | escape | replace: 'NJU-PIL', '<span>NJU-PIL</span>' }}</a></h3>
+        <p class="experience-role">
+          <span>{{ item.role[lang] | escape }}</span>
+          <span class="experience-period">
+            <time datetime="{{ item.start }}">{{ item.start | append: '-01' | date: month_format }}</time> –
+            {% if item.end %}<time datetime="{{ item.end }}">{{ item.end | append: '-01' | date: month_format }}</time>{% elsif english %}Present{% else %}至今{% endif %}
+          </span>
+        </p>
+        {% if item.topics %}
+          <p><em>{% if english %}Topics{% else %}研究主题{% endif %}</em> {{ item.topics[lang] | escape }}</p>
+        {% endif %}
+        {% if item.advisor %}
+          <p><em>{% if english %}Research advisor{% else %}指导教师{% endif %}</em> <a href="{{ item.advisor.url }}">{{ item.advisor.name[lang] | escape }}</a></p>
+        {% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>
