@@ -1,25 +1,3 @@
-- slug: 3dgs
-  code: https://github.com/Yonom1/pointrix_3dv_enrolment/tree/my-change-branch
-  selected: true
-  thumbnail: /img/optimized/3dgs.webp
-  image_width: 815
-  image_height: 555
-  title: {zh: 几何先验监督的 3D Gaussian Splatting, en: Geometric-Prior Supervision for 3D Gaussian Splatting}
-  summary:
-    zh: 在组内 Pointrix / msplat 框架上接入几何先验，扩展深度与光流监督，修复相邻帧索引，并完成对照实验。
-    en: Extended the lab's Pointrix / msplat framework with geometric-prior integration, depth and flow supervision, temporal-index fixes, and comparative experiments.
-  meta: {zh: 科研训练 · 2025 · NJU-3DV（现 NJU-PIL）, en: Research training · 2025 · NJU-3DV (now NJU-PIL)}
-- slug: lumina-agent
-  code: https://github.com/YuzeLv/Lumina-Agent
-  selected: true
-  thumbnail: /img/optimized/lumina-cover.svg
-  image_width: 640
-  image_height: 360
-  title: {zh: Lumina-Agent, en: Lumina-Agent}
-  summary:
-    zh: 华为鸿蒙系统操控 Agent 竞赛冠军方案。负责 5GB NPU 显存约束下的系统部署、上下文压缩与显存优化。
-    en: Champion solution for the Huawei HarmonyOS System Control Agent Competition. I worked on deployment, context compression, and optimization within a 5 GB NPU memory budget.
-  meta: {zh: 竞赛项目 · 2025 · 冠军, en: Competition · 2025 · Rank 1}
 - slug: njuis-wiki
   code: https://github.com/NJUIS-Students/NJUIS-Students.github.io
   selected: true
@@ -31,6 +9,28 @@
     zh: 南京大学智科学生共同维护的民间知识库。作为原始贡献者之一，参与培养方案与课程攻略的整理和维护。
     en: A student-maintained knowledge base at NJU. As one of its original contributors, I organize and maintain curriculum plans and course guides.
   meta: {zh: 学生服务 · 开源共建 · 2026 · 持续维护, en: Student service · Open source · 2026 · Ongoing}
+- slug: lumina-agent
+  code: https://github.com/YuzeLv/Lumina-Agent
+  selected: true
+  thumbnail: /img/optimized/lumina-cover.svg
+  image_width: 640
+  image_height: 360
+  title: {zh: Lumina-Agent, en: Lumina-Agent}
+  summary:
+    zh: 华为鸿蒙系统操控 Agent 竞赛冠军方案。负责 5GB NPU 显存约束下的系统部署、上下文压缩与显存优化。
+    en: Champion solution for the Huawei HarmonyOS System Control Agent Competition. I worked on deployment, context compression, and optimization within a 5 GB NPU memory budget.
+  meta: {zh: 竞赛项目 · 2025 · 冠军, en: Competition · 2025 · Rank 1}
+- slug: 3dgs
+  code: https://github.com/Yonom1/pointrix_3dv_enrolment/tree/my-change-branch
+  selected: true
+  thumbnail: /img/optimized/3dgs.webp
+  image_width: 815
+  image_height: 555
+  title: {zh: 几何先验监督的 3D Gaussian Splatting, en: Geometric-Prior Supervision for 3D Gaussian Splatting}
+  summary:
+    zh: 在组内 Pointrix / msplat 框架上接入几何先验，扩展深度与光流监督，修复相邻帧索引，并完成对照实验。
+    en: Extended the lab's Pointrix / msplat framework with geometric-prior integration, depth and flow supervision, temporal-index fixes, and comparative experiments.
+  meta: {zh: 科研训练 · 2025 · NJU-3DV（现 NJU-PIL）, en: Research training · 2025 · NJU-3DV (now NJU-PIL)}
 - slug: njuszcs
   selected: false
   thumbnail: /img/optimized/njusz-thumb.webp
