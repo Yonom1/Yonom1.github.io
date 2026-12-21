@@ -9,7 +9,7 @@
   {% include head.html %}
 </head>
 <body id="top">
-  {% if home %}{% include welcome.html %}{% endif %}
+  {% if home and site.welcome_enabled %}{% include welcome.html %}{% endif %}
   <div id="reading" aria-hidden="true"></div>
   <div id="site">
     {% include page.html %}

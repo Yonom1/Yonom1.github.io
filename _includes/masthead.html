@@ -1,6 +1,6 @@
 {% assign links = site.data.navigation.main %}{% if en %}{% assign links = site.data.navigation.en %}{% endif %}
 <header>
-  <a class="logo" href="{{ links.first.url | relative_url }}{% if home %}#welcome{% endif %}" aria-label="{% if home %}{% if en %}Replay welcome{% else %}重看封面{% endif %}{% else %}Xiaorui Liu{% endif %}">{% include mark.html %}<span>X. LIU</span></a>
+  <a class="logo" href="{{ links.first.url | relative_url }}{% if home and site.welcome_enabled %}#welcome{% endif %}" aria-label="{% if home and site.welcome_enabled %}{% if en %}Replay welcome{% else %}重看封面{% endif %}{% else %}Xiaorui Liu{% endif %}">{% include mark.html %}<span>X. LIU</span></a>
   <div class="tools">
   <nav aria-label="{% if en %}Main{% else %}主导航{% endif %}">
   {% for item in links %}

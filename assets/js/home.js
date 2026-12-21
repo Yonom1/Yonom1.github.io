@@ -42,7 +42,7 @@
     previous = null;
     const cover = root.classList.contains('cover');
     site.inert = cover;
-    welcome.inert = !cover;
+    if (welcome) welcome.inert = !cover;
     (cover ? origin : destination).append(canvas);
     canvas.removeAttribute('style');
     resize();
@@ -104,35 +104,37 @@
       $('#main').focus({ preventScroll: true });
     };
   }
-  $('#enter').addEventListener('click', (e) => {
-    e.preventDefault();
-    enter();
-  });
-  $('header .logo').addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    window.scrollTo(0, 0);
-    root.classList.add('cover');
-    place();
-    $('#enter').focus({ preventScroll: true });
-  });
-  window.addEventListener('resize', () => flight?.finish());
-  document.addEventListener('keydown', (e) => {
-    if (
-      root.classList.contains('cover') &&
-      (e.key === 'Escape' || (e.key === 'Enter' && document.activeElement === document.body))
-    )
+  if (welcome) {
+    $('#enter').addEventListener('click', (e) => {
+      e.preventDefault();
       enter();
-  });
-  window.addEventListener('hashchange', () => {
-    if (location.hash === '#welcome') {
+    });
+    $('header .logo').addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      window.scrollTo(0, 0);
       root.classList.add('cover');
       place();
-    } else if (root.classList.contains('cover')) {
-      root.classList.remove('cover');
-      place();
-    }
-  });
+      $('#enter').focus({ preventScroll: true });
+    });
+    window.addEventListener('resize', () => flight?.finish());
+    document.addEventListener('keydown', (e) => {
+      if (
+        root.classList.contains('cover') &&
+        (e.key === 'Escape' || (e.key === 'Enter' && document.activeElement === document.body))
+      )
+        enter();
+    });
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#welcome') {
+        root.classList.add('cover');
+        place();
+      } else if (root.classList.contains('cover')) {
+        root.classList.remove('cover');
+        place();
+      }
+    });
+  }
 
   // A unit quaternion keeps the rotation continuous for any screen-space direction.
   let q = [cos(0.055), sin(0.055), 0, 0];
@@ -174,7 +176,7 @@
   function resetPointer() {
     previous = null;
   }
-  for (const frame of [origin, destination]) {
+  for (const frame of [origin, destination].filter(Boolean)) {
     frame.addEventListener('pointermove', steer, { passive: true });
     frame.addEventListener('pointerleave', resetPointer);
     frame.addEventListener('pointercancel', resetPointer);
@@ -262,12 +264,14 @@
       button.setAttribute('aria-pressed', String(selected));
       if (selected) canvas.setAttribute('aria-label', 'Stanford Bunny · ' + button.textContent);
     });
-    counter.textContent =
-      mode === 'points'
-        ? ' / 17,800 PTS'
-        : mode === 'mesh' || !fineMesh
-          ? ' / 3,851 TRI'
-          : ' / 16,301 TRI';
+    if (counter) {
+      counter.textContent =
+        mode === 'points'
+          ? ' / 17,800 PTS'
+          : mode === 'mesh' || !fineMesh
+            ? ' / 3,851 TRI'
+            : ' / 16,301 TRI';
+    }
     render();
   }
   buttons.forEach((button) =>
