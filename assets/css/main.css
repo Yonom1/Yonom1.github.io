@@ -132,16 +132,32 @@ aside {
   display: block;
   color: var(--sub);
 }
-.contact a {
-  display: inline-flex;
+.social-links {
+  display: flex;
   align-items: center;
-  gap: 7px;
-  margin: 12px 9px 0;
-  font-weight: 600;
+  justify-content: center;
+  margin-top: 9px;
+  gap: 4px;
+}
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+}
+.social-links a:hover {
+  background: var(--line);
+}
+.social-links .copy-email {
+  top: 0;
+  margin-left: -8px;
+  min-width: 24px;
+  min-height: 28px;
 }
 .contact svg {
-  width: 17px;
-  height: 17px;
+  width: 20px;
+  height: 20px;
   fill: currentColor;
 }
 figure {
@@ -804,13 +820,20 @@ code {
   .contact {
     margin: 9px 0 0;
   }
-  .contact a {
-    margin: 5px 5px 0;
-    gap: 3px;
+  .social-links {
+    gap: 1px;
+    margin-top: 4px;
+  }
+  .social-links a {
+    width: 30px;
+    height: 30px;
+  }
+  .social-links .copy-email {
+    margin-left: -3px;
   }
   .contact svg {
-    width: 13px;
-    height: 13px;
+    width: 17px;
+    height: 17px;
   }
   aside figure {
     grid-column: 2;
@@ -1182,9 +1205,6 @@ nav.tracked a:not([lang]):hover {
   font-family: var(--mono), 'Microsoft YaHei', sans-serif;
   font-variant-numeric: tabular-nums;
 }
-.contact a:first-of-type {
-  margin-right: 0;
-}
 .copy-email {
   position: relative;
   vertical-align: middle;
@@ -1301,12 +1321,6 @@ aside .modes {
     font-size: 12px;
     min-height: 27px;
   }
-  .contact a:first-of-type {
-    margin-left: 0;
-  }
-  .contact a:last-of-type {
-    margin-inline: 2px;
-  }
   .copy-email {
     padding: 5px;
   }
@@ -1328,9 +1342,6 @@ aside .modes {
   }
   header .theme-switch {
     width: 26px;
-  }
-  .contact a {
-    gap: 2px;
   }
   .copy-email {
     padding: 3px;
@@ -1665,29 +1676,6 @@ aside .modes {
   }
 }
 
-.contact .social-links {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 6px;
-}
-.contact .social-links a {
-  margin: 0;
-}
-@media (max-width: 760px) {
-  .contact .social-links {
-    gap: 8px;
-    margin-top: 4px;
-  }
-  .contact .social-links a {
-    font-size: 12px;
-  }
-}
-@media (max-width: 370px) {
-  .social-links svg {
-    display: none;
-  }
-}
 @media (max-width: 540px) {
   footer span {
     flex-basis: 100%;
