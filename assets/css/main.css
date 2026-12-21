@@ -31,8 +31,11 @@ button {
   cursor: pointer;
   color: inherit;
 }
+html {
+  --header-height: 78px;
+}
 header {
-  height: 78px;
+  height: var(--header-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -401,8 +404,16 @@ canvas:focus-visible,
 }
 
 /* Reading and navigation */
+@media screen {
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--bg);
+  }
+}
 html {
-  scroll-padding-top: 20px;
+  scroll-padding-top: calc(var(--header-height) + 20px);
   scrollbar-gutter: stable;
 }
 main {
@@ -756,7 +767,7 @@ code {
 @media (min-width: 1001px) and (min-height: 730px) {
   aside {
     position: sticky;
-    top: 26px;
+    top: calc(var(--header-height) + 18px);
   }
 }
 @media (max-width: 1000px) {
@@ -785,8 +796,8 @@ code {
   }
 }
 @media (max-width: 760px) {
-  header {
-    height: 60px;
+  html {
+    --header-height: 60px;
   }
   header .logo span {
     display: none;
