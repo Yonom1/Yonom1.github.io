@@ -1,6 +1,7 @@
 - slug: spherebridge
   title: "SphereBridge: Single-Panorama 3D Gaussian Reconstruction for High-Resolution Real-Time Multi-Sphere Rendering"
   venue: ICLR 2027
+  openreview: ukP6owZeZe
   authors: [Mengqi Yuan, Ruijie Yang, Xiaorui Liu, Guo Wang, Yihao Chen, Lu Qi, Tan Su, Xun Cao, Yao Yao]
   role: {zh: 共同第一作者, en: Co-first author}
   thumbnail: /img/optimized/spherebridge/teaser.jpg

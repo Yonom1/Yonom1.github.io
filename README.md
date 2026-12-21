@@ -37,7 +37,7 @@
 
 在 `_data/publications.yml` 中按署名顺序填写作者。与 `site.social.name` 同名的作者会加粗，`role` 描述本人的署名身份。中英文详情页的 `paper` 字段和文件名与 `slug` 保持一致。近况支持通过 Markdown 链接到相应的论文条目。
 
-在论文数据中填入 `openreview` 记录 ID 后显示 PDF 和 OpenReview 链接，留空时显示即将开放。
+在论文数据中填入 `openreview` 记录 ID 后显示 OpenReview 链接，留空时隐藏该入口。
 
 SphereBridge 的封面和详情页使用论文图 1 的完整 teaser。渲染对比取自图 5 的 Direct GS 与 MSI 两张 4096 × 4096 透视图。两个局部视图对同一组原图应用相同的裁切，位置由 `assets/css/project.css` 里的 `--crop` 控制。
 
