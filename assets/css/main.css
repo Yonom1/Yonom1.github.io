@@ -1158,7 +1158,7 @@ nav.tracked a:not([lang]):hover {
     var(--edge) bottom right/2px 11px;
   background-repeat: no-repeat;
 }
-article:is(:hover, :focus-within) .thumb:after {
+:is(article, .publication):is(:hover, :focus-within) .thumb:after {
   opacity: 1;
   inset: -5px;
 }
@@ -1418,8 +1418,7 @@ aside .modes {
 .paper-links b {
   color: var(--ink);
 }
-.publication .thumb {
-  overflow: hidden;
+.publication .thumb img {
   border-radius: 4px;
 }
 .byline {
