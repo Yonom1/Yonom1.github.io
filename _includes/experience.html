@@ -1,5 +1,5 @@
 <h2 id="experience">{% if english %}Experience{% else %}科研经历<em>Experience</em>{% endif %}</h2>
-{% assign month_format = '%Y.%m' %}{% if english %}{% assign month_format = '%b %Y' %}{% endif %}
+{% assign month_format = '%Y.%m' %}
 <ul class="experience-list" aria-labelledby="experience">
   {% for item in site.data.experience %}
     <li>
