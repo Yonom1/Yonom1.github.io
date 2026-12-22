@@ -33,7 +33,7 @@
   meta: {zh: 科研训练 · 2025 · NJU-3DV（现 NJU-PIL）, en: Research training · 2025 · NJU-3DV (now NJU-PIL)}
 - slug: njuszcs
   selected: false
-  thumbnail: /img/optimized/njusz-thumb.webp
+  thumbnail: /img/optimized/njusz-cover.svg
   image_width: 640
   image_height: 360
   title: {zh: NJUSZ-CS, en: NJUSZ-CS}
@@ -43,9 +43,9 @@
   meta: {zh: 课程项目 · 2025, en: Course project · 2025}
 - slug: shapez
   selected: false
-  thumbnail: /img/optimized/shapez-thumb.webp
+  thumbnail: /img/optimized/shapez-cover.svg
   image_width: 640
-  image_height: 379
+  image_height: 360
   title: {zh: 类异形工厂游戏, en: ShapeZ-like Factory Game}
   summary:
     zh: 自学 Qt 后独立完成的首个较大规模 GUI 项目，涵盖功能拆分、界面实现、调试与展示，课程助教评分 96 分。
