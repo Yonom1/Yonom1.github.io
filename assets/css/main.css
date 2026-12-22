@@ -1177,6 +1177,7 @@ nav.tracked a:not([lang]):hover {
   display: block;
   align-self: center;
 }
+.jump-highlight::after,
 :is(.thumb, .org-mark)::after {
   --edge: linear-gradient(var(--accent), var(--accent));
   content: '';
@@ -1209,6 +1210,25 @@ nav.tracked a:not([lang]):hover {
     transition:
       inset 0.18s,
       opacity 0.18s;
+  }
+}
+.jump-highlight {
+  position: relative;
+}
+.jump-highlight::after {
+  inset: 2px -8px;
+  background-color: color-mix(in srgb, var(--accent) 6%, transparent);
+  animation: locate-entry 1.8s ease-out;
+}
+@keyframes locate-entry {
+  0% { opacity: 0; transform: scale(1.012, 1.045); }
+  14%, 60% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jump-highlight::after {
+    animation: none;
+    opacity: 1;
   }
 }
 .news time,

@@ -1,5 +1,20 @@
 (() => {
   'use strict';
+  // Keep native fragment navigation, including repeated clicks on the same link.
+  let highlighted, clearHighlight;
+  document.querySelectorAll('.news a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const entry = document.getElementById(link.hash.slice(1));
+      if (!entry) return;
+      clearTimeout(clearHighlight);
+      highlighted?.classList.remove('jump-highlight');
+      highlighted = entry;
+      void entry.offsetWidth; // Restart the cue even if the same entry is still highlighted.
+      entry.classList.add('jump-highlight');
+      clearHighlight = setTimeout(() => entry.classList.remove('jump-highlight'), 1800);
+    });
+  });
   const root = document.documentElement;
   const en = root.lang.startsWith('en');
   const system = matchMedia('(prefers-color-scheme: dark)');
