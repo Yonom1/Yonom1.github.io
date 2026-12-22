@@ -198,10 +198,10 @@ h1 small {
   text-wrap: pretty;
 }
 .bio a {
-  font-weight: 600;
+  font-weight: inherit;
 }
-.bio a[href="https://is.nju.edu.cn/"] {
-  font-weight: normal;
+.bio a[href="https://yoyo000.github.io/"] {
+  font-weight: 600;
 }
 main > h2 {
   display: flex;
