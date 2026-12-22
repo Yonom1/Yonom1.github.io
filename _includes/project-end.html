@@ -1,4 +1,4 @@
-{% assign projects = site.data.projects %}
+{% assign projects = site.data.projects | reverse %}
 {% assign prefix = base | append: 'project/' %}
 {% for project in projects %}
   {% assign url = prefix | append: project.slug | append: '.html' %}
