@@ -1212,6 +1212,10 @@ nav.tracked a:not([lang]):hover {
       opacity 0.18s;
   }
 }
+/* Keep the pointer from framing another thumbnail during a fragment jump. */
+body:has(.jump-highlight) :is(.thumb, .org-mark)::after {
+  visibility: hidden;
+}
 .jump-highlight {
   position: relative;
 }
