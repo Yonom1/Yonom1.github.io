@@ -3,8 +3,8 @@
   url: https://www.huawei.com/
   start: '2026-10'
   role:
-    zh: 实习生
-    en: Intern
+    zh: 研究实习生
+    en: Research Intern
   topics:
     zh: 空间数据生成
     en: Spatial Data Generation
@@ -15,8 +15,8 @@
   start: '2025-10'
   end: '2026-05'
   role:
-    zh: 远程实习生
-    en: Remote Intern
+    zh: 远程研究实习生
+    en: Remote Research Intern
   topics:
     zh: 全景三维重建、实时新视角渲染
     en: Panorama-wide 3D Reconstruction, Real-time Novel View Rendering
