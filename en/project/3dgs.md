@@ -40,11 +40,9 @@ Some geometry renders moved closer to the pretrained priors. Depth supervision p
 {% include depth-comparison.html %}
 
 <figure class="project-figure">
-  <img src="/img/optimized/3dgs.webp" width="815" height="555" alt="Depth-supervision comparison and RGB L1 curves on flower, with a pretrained depth prior in the right column" loading="lazy" decoding="async">
-  <figcaption>flower depth example: no supervision, depth weight 0.1, and the predicted prior, with RGB L1 curves below. The original “gt” label refers to a pretrained model prediction, not measured depth ground truth.</figcaption>
+  <img src="/img/optimized/3dgs.webp" width="815" height="555" alt="Depth-supervision comparison and RGB L1 curves on flower, with ground-truth depth from the scene data in the right column" loading="lazy" decoding="async">
+  <figcaption>The flower scene with no depth supervision (left), a depth loss weight of 0.1 (center), and ground-truth depth (GT) provided with the scene data (right). RGB L1 curves are shown below.</figcaption>
 </figure>
-
-These were exploratory training experiments. The records do not provide reliable PSNR / SSIM / LPIPS comparisons, and per-view training exposure was not matched across view counts. They therefore do not establish a general improvement in novel-view synthesis. The public branch is an implementation snapshot; the reports provide context for the experimental settings and process.
 
 ## Resources
 

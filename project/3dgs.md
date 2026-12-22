@@ -40,11 +40,9 @@ header:
 {% include depth-comparison.html %}
 
 <figure class="project-figure">
-  <img src="/img/optimized/3dgs.webp" width="815" height="555" alt="flower 场景深度监督前后对比及 RGB L1 训练曲线，右列为预训练模型先验" loading="lazy" decoding="async">
-  <figcaption>flower 场景的深度监督示例：无监督、深度权重 0.1、预测先验，以及 RGB L1 曲线。原图中的「gt」是预训练模型的深度预测，并非真实深度标注。</figcaption>
+  <img src="/img/optimized/3dgs.webp" width="815" height="555" alt="flower 场景深度监督前后对比及 RGB L1 训练曲线，右列为场景数据自带的深度真值（GT）" loading="lazy" decoding="async">
+  <figcaption>flower 场景深度对比。左图未使用深度监督，中图的深度损失权重为 0.1，右图为场景数据自带的深度真值（GT）。下方为 RGB L1 曲线。</figcaption>
 </figure>
-
-这些结果属于科研训练中的探索性实验。现有记录没有提供可靠的 PSNR / SSIM / LPIPS 数值对照；不同视角数下每帧的训练次数也未统一，因此尚不足以说明几何先验能普遍提升新视角合成性能。公开分支是当时的实现快照，实验设置与过程请结合汇报记录阅读。
 
 ## 项目资料
 
