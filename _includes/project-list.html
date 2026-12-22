@@ -6,7 +6,7 @@
 <div class="project-list">
 {% for project in projects %}
   {% assign url = project.slug | prepend: prefix | append: '.html' | relative_url %}
-  <article>
+  <article id="{{ project.slug }}">
     <a class="thumb" href="{{ url }}" tabindex="-1" aria-hidden="true">
       {% if project.slug == '3dgs' %}
         <span class="experiment">

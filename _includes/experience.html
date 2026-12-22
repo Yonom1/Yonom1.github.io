@@ -7,7 +7,7 @@
         <img src="{{ item.logo | prepend: '/img/optimized/experience/' | relative_url }}" loading="lazy" alt="">
       </div>
       <div class="experience-copy">
-        <h3><a href="{{ item.url }}">{{ item.name[lang] | escape | replace: 'NJU-PIL', '<span>NJU-PIL</span>' }}</a></h3>
+        <h3>{% if item.url %}<a href="{{ item.url }}">{% endif %}{{ item.name[lang] | escape | replace: 'NJU-PIL', '<span>NJU-PIL</span>' }}{% if item.url %}</a>{% endif %}</h3>
         <p class="experience-role">
           <span>{{ item.role[lang] | escape }}</span>
           <span class="experience-period">
