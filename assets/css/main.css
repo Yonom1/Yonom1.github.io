@@ -1177,12 +1177,21 @@ nav.tracked a:not([lang]):hover {
   display: block;
   align-self: center;
 }
-.jump-highlight::after,
-:is(.thumb, .org-mark)::after {
+@media (prefers-reduced-motion: no-preference) {
+  nav.tracked:after {
+    transition:
+      transform 0.24s ease,
+      width 0.24s ease;
+  }
+}
+.jump-highlight {
+  position: relative;
+}
+.jump-highlight::after {
+  inset: 2px -8px;
   --edge: linear-gradient(var(--accent), var(--accent));
   content: '';
   position: absolute;
-  inset: -9px;
   pointer-events: none;
   opacity: 0;
   background:
@@ -1195,32 +1204,6 @@ nav.tracked a:not([lang]):hover {
     var(--edge) bottom right/11px 2px,
     var(--edge) bottom right/2px 11px;
   background-repeat: no-repeat;
-}
-:is(article, .publication, .experience-list li):is(:hover, :focus-within) :is(.thumb, .org-mark)::after {
-  opacity: 1;
-  inset: -5px;
-}
-@media (prefers-reduced-motion: no-preference) {
-  nav.tracked:after {
-    transition:
-      transform 0.24s ease,
-      width 0.24s ease;
-  }
-  :is(.thumb, .org-mark)::after {
-    transition:
-      inset 0.18s,
-      opacity 0.18s;
-  }
-}
-/* Keep the pointer from framing another thumbnail during a fragment jump. */
-body:has(.jump-highlight) :is(.thumb, .org-mark)::after {
-  visibility: hidden;
-}
-.jump-highlight {
-  position: relative;
-}
-.jump-highlight::after {
-  inset: 2px -8px;
   background-color: color-mix(in srgb, var(--accent) 6%, transparent);
   animation: locate-entry 1.8s ease-out;
 }
