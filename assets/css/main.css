@@ -1593,6 +1593,7 @@ aside .modes {
   gap: 23px;
 }
 .org-mark {
+  overflow: hidden;
   position: relative;
   display: grid;
   place-items: center;
@@ -1606,9 +1607,10 @@ aside .modes {
   width: 78%;
   height: auto;
 }
-.org-mark img[src$='/nju.png'] {
-  width: 84%;
-  filter: brightness(0) saturate(100%) invert(14%) sepia(93%) saturate(3133%) hue-rotate(288deg) brightness(76%);
+.org-mark img[src$='/nju-pil.png'] {
+  /* Center the printed area (x 209-862, y 167-349) of the 1082 x 526 source. */
+  width: 100%;
+  transform: scale(1.45) translate(0.5%, 1%);
 }
 .org-mark img[src$='/insta360.svg'] {
   filter: brightness(0);
